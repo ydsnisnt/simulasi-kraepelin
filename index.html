@@ -11,7 +11,7 @@
   <div class="app-container">
 
     <!-- ========================================== -->
-    <!-- LAYAR 1: MENU PENGATURAN AWAL              -->
+    <!-- LAYAR 1: MENU PENGATURAN & RIWAYAT         -->
     <!-- ========================================== -->
     <section id="setup-screen" class="screen">
       <div class="header-brand">
@@ -20,9 +20,19 @@
       </div>
 
       <div class="card-panel">
+        <!-- FITUR BARU: 3 Preset Mode Latihan -->
+        <div class="preset-section">
+          <span class="section-label">Pilih Preset Cepat:</span>
+          <div class="preset-group">
+            <button type="button" class="preset-btn active" data-kolom="5" data-baris="15" data-waktu="15">Cepat</button>
+            <button type="button" class="preset-btn" data-kolom="20" data-baris="30" data-waktu="15">Menengah</button>
+            <button type="button" class="preset-btn" data-kolom="50" data-baris="45" data-waktu="15">Standar</button>
+          </div>
+        </div>
+
         <div class="form-group">
           <label for="input-kolom">Jumlah Kolom</label>
-          <input type="number" id="input-kolom" value="6" min="2" max="50">
+          <input type="number" id="input-kolom" value="5" min="2" max="50">
         </div>
 
         <div class="form-group">
@@ -37,6 +47,17 @@
 
         <button id="btn-mulai" class="primary-btn">Mulai Tes</button>
       </div>
+
+      <!-- FITUR BARU: Riwayat Skor (localStorage) -->
+      <div class="history-panel">
+        <div class="history-header">
+          <span class="section-label">Riwayat Latihan Terakhir</span>
+          <button type="button" id="btn-hapus-riwayat" class="text-btn">Hapus</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
     </section>
 
     <!-- ========================================== -->
@@ -44,15 +65,27 @@
     <!-- ========================================== -->
     <section id="test-screen" class="screen hidden">
       <header class="info-bar">
-        <div class="info-pill">Kolom <strong id="display-kolom">1 / 6</strong></div>
-        <div class="info-pill timer-pill">Waktu <strong id="display-waktu">15s</strong></div>
+        <div class="info-left">
+          <!-- FITUR BARU: Tombol Keluar di tengah tes -->
+          <button type="button" id="btn-keluar" class="icon-btn danger-btn" title="Keluar dari tes">Keluar</button>
+          <div class="info-pill">Kolom <strong id="display-kolom">1 / 5</strong></div>
+        </div>
+
+        <div class="info-right">
+          <div id="timer-pill" class="info-pill timer-pill">Waktu <strong id="display-waktu">15s</strong></div>
+          <!-- FITUR BARU: Tombol Mute / Unmute -->
+          <button type="button" id="btn-mute" class="icon-btn" title="Matikan/Nyalakan Suara">Suara: ON</button>
+        </div>
       </header>
 
       <main class="test-area">
+        <!-- FITUR BARU: Hitung Mundur Persiapan (Melayang di atas kotak fokus, tidak menutupi angka) -->
+        <div id="countdown-badge" class="countdown-badge hidden">Bersiap: 3</div>
+
         <!-- Kotak sorotan fokus tengah -->
         <div id="focus-box" class="focus-box"></div>
 
-        <!-- Wadah semua kolom yang bergeser horizontal -->
+        <!-- Wadah semua kolom -->
         <div id="columns-wrapper" class="columns-wrapper"></div>
       </main>
 
@@ -80,7 +113,6 @@
         <p class="subtitle">Ringkasan 4 parameter standar Kraepelin</p>
       </div>
 
-      <!-- Grid 2x2 untuk 4 Parameter Kraepelin -->
       <div class="analysis-grid">
         <div class="metric-card">
           <span class="metric-label">Panker (Kecepatan)</span>
@@ -107,15 +139,12 @@
         </div>
       </div>
 
-      <!-- Grafik Batang Sederhana: Jumlah Jawaban per Kolom -->
       <div class="chart-card">
         <span class="metric-label">Grafik Kecepatan per Kolom</span>
-        <div id="result-chart" class="chart-container">
-          <!-- Batang grafik akan dibuat otomatis oleh JavaScript -->
-        </div>
+        <div id="result-chart" class="chart-container"></div>
       </div>
 
-      <button id="btn-ulang" class="primary-btn">Atur Ulang & Coba Lagi</button>
+      <button id="btn-ulang" class="primary-btn">Kembali ke Menu</button>
     </section>
 
   </div>
