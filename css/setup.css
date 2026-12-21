@@ -37,7 +37,7 @@
 }
 
 .preset-btn {
-  padding: 8px 6px;
+  padding: 9px 6px;
   font-size: 0.85rem;
   font-weight: 600;
   background-color: var(--bg-app);
@@ -55,6 +55,12 @@
 }
 
 /* Form Pengaturan */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -62,20 +68,24 @@
 }
 
 .form-group label {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  color: var(--text-main);
 }
 
-.form-group input {
+.form-group input,
+.form-group select {
   padding: 10px 12px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--bg-app);
   color: var(--text-main);
+  width: 100%;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
   outline: 2px solid var(--accent);
   border-color: transparent;
 }
@@ -117,6 +127,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   font-size: 0.82rem;
 }
 

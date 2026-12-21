@@ -9,18 +9,20 @@
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border);
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .info-left,
 .info-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .info-pill {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .info-pill strong {
@@ -45,13 +47,14 @@
 
 .icon-btn {
   padding: 6px 10px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   background-color: var(--bg-app);
   color: var(--text-main);
   border: 1px solid var(--border);
   border-radius: 6px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .icon-btn.danger-btn {
@@ -65,30 +68,37 @@
 }
 
 /* ========================================== */
-/* JENDELA SOAL, FOKUS TENGAH & COUNTDOWN     */
+/* PANGGUNG TES, STATUS & FOKUS TENGAH        */
 /* ========================================== */
-.test-area {
+.test-stage {
   flex: 1;
   position: relative;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  min-height: 0;
 }
 
-.countdown-badge {
+/* Badge persiapan & status tunggu ditaruh di atas area tanpa kena mask pudar */
+.status-badge {
   position: absolute;
-  top: calc(50% - 92px);
+  top: 12px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: rgba(15, 118, 110, 0.9);
+  background-color: var(--accent);
   color: #ffffff;
   padding: 6px 16px;
   border-radius: 999px;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 700;
   z-index: 20;
   pointer-events: none;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.status-badge.waiting-badge {
+  background-color: var(--warn);
 }
 
 .focus-box {
@@ -109,6 +119,14 @@
 .focus-box.flash-wrong {
   border-color: var(--danger);
   background-color: var(--danger-soft);
+}
+
+.test-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 78%, transparent 100%);
 }
 
 .columns-wrapper {
@@ -148,7 +166,8 @@
 .answer-badge {
   position: absolute;
   right: 8px;
-  top: -12px;
+  top: 0;
+  transform: translateY(-50%);
   font-size: 1rem;
   font-weight: 700;
   color: var(--accent);
@@ -168,12 +187,13 @@
   padding: 12px;
   background-color: #e2e8f0;
   border-top: 1px solid var(--border);
+  flex-shrink: 0;
 }
 
 .numpad-btn {
   height: 54px;
   font-size: 1.4rem;
-  font-weight: bold;
+  font-weight: 700;
   background-color: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--border);

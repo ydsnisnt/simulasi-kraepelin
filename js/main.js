@@ -7,11 +7,12 @@ import {
   perbaruiPosisiVertikal,
   tampilkanBadgeJawaban,
   efekSalahFocusBox,
+  resetEfekFocusBox,
   renderRiwayat,
 } from './ui.js';
 import { hitungDanTampilkanAnalisis } from './analysis.js';
 
-// Elemen HTML kontrol utama
+// Elemen layar & pengaturan
 const setupScreen = document.getElementById('setup-screen');
 const testScreen = document.getElementById('test-screen');
 const resultScreen = document.getElementById('result-screen');
@@ -19,6 +20,9 @@ const resultScreen = document.getElementById('result-screen');
 const inputKolom = document.getElementById('input-kolom');
 const inputBaris = document.getElementById('input-baris');
 const inputWaktu = document.getElementById('input-waktu');
+const selectKesalahan = document.getElementById('select-kesalahan');
+const selectPindah = document.getElementById('select-pindah');
+
 const presetButtons = document.querySelectorAll('.preset-btn');
 const btnMulai = document.getElementById('btn-mulai');
 const btnUlang = document.getElementById('btn-ulang');
@@ -28,8 +32,16 @@ const btnHapusRiwayat = document.getElementById('btn-hapus-riwayat');
 
 const displayWaktu = document.getElementById('display-waktu');
 const timerPill = document.getElementById('timer-pill');
-const countdownBadge = document.getElementById('countdown-badge');
+const statusBadge = document.getElementById('status-badge');
 const numpadButtons = document.querySelectorAll('.numpad-btn');
+
+// Helper untuk mematikan semua timer/timeout agar tidak bentrok
+function bersihkanSemuaTimer() {
+  clearInterval(state.timerId);
+  clearInterval(state.countdownId);
+  clearTimeout(state.transitionTimeoutId);
+  clearTimeout(state.hideStatusTimeoutId);
+}
 
 // 1. Generate Soal
 function generateSoal() {
@@ -42,34 +54,38 @@ function generateSoal() {
       satuKolom.push(Math.floor(Math.random() * 10));
     }
     state.soal.push(satuKolom);
-    state.riwayatKolom.push({ terjawab: 0, benar: 0, salah: 0 });
+    state.riwayatKolom.push({ terjawab: 0, benar: 0, salah: 0, detailSalah: [] });
   }
 }
 
-// 2. Hitung Mundur & Timer
+// 2. Hitung Mundur Persiapan & Timer Kolom
 function mulaiHitungMundurPersiapan() {
-  clearInterval(state.countdownId);
+  bersihkanSemuaTimer();
   state.status = 'countdown';
   let hitungan = 3;
 
-  countdownBadge.textContent = `Bersiap: ${hitungan}`;
-  countdownBadge.classList.remove('hidden');
+  statusBadge.textContent = `Bersiap: ${hitungan}`;
+  statusBadge.classList.remove('hidden', 'waiting-badge');
   bunyiTikPeringatan();
 
   state.countdownId = setInterval(() => {
     hitungan--;
     if (hitungan > 0) {
-      countdownBadge.textContent = `Bersiap: ${hitungan}`;
+      statusBadge.textContent = `Bersiap: ${hitungan}`;
       bunyiTikPeringatan();
     } else {
       clearInterval(state.countdownId);
-      countdownBadge.textContent = 'Mulai!';
+      statusBadge.textContent = 'Mulai!';
       bunyiPindahKolom();
 
       state.status = 'running';
       mulaiTimer();
 
-      setTimeout(() => countdownBadge.classList.add('hidden'), 600);
+      state.hideStatusTimeoutId = setTimeout(() => {
+        if (state.status !== 'waiting') {
+          statusBadge.classList.add('hidden');
+        }
+      }, 600);
     }
   }, 1000);
 }
@@ -97,6 +113,12 @@ function mulaiTimer() {
 }
 
 function pindahKolom() {
+  clearInterval(state.timerId);
+  clearTimeout(state.transitionTimeoutId);
+  timerPill.classList.remove('warning');
+  statusBadge.classList.add('hidden');
+  statusBadge.classList.remove('waiting-badge');
+
   bunyiPindahKolom();
 
   if (state.kolomAktif + 1 >= state.config.jumlahKolom) {
@@ -104,14 +126,15 @@ function pindahKolom() {
     return;
   }
 
+  // Kunci input 350ms saat kolom bergeser agar ketukan sisa tidak nyasar
   state.status = 'transitioning';
   state.kolomAktif++;
   state.barisAktif = state.config.jumlahAngka - 1;
 
   perbaruiPosisiHorizontal();
-  mulaiTimer();
+  mulaiTimer(); // Timer selalu reset penuh ke durasi awal kolom baru
 
-  setTimeout(() => {
+  state.transitionTimeoutId = setTimeout(() => {
     if (state.status === 'transitioning') {
       state.status = 'running';
     }
@@ -131,20 +154,45 @@ function prosesInput(inputUser) {
   const dataKolom = state.riwayatKolom[state.kolomAktif];
   dataKolom.terjawab++;
 
-  tampilkanBadgeJawaban(state.kolomAktif, state.barisAktif, inputUser, isBenar);
+  const modeLangsung = state.config.modeKesalahan === 'langsung';
+  const tandaiSalahSekarang = !isBenar && modeLangsung;
+
+  tampilkanBadgeJawaban(state.kolomAktif, state.barisAktif, inputUser, tandaiSalahSekarang);
 
   if (isBenar) {
     dataKolom.benar++;
   } else {
     dataKolom.salah++;
-    bunyiSalah();
-    efekSalahFocusBox();
+    // Selalu catat detail kesalahan untuk ditampilkan saat tes selesai
+    dataKolom.detailSalah.push({
+      baris: state.config.jumlahAngka - state.barisAktif,
+      angkaBawah,
+      angkaAtas,
+      kunciJawaban,
+      inputUser,
+    });
+
+    // Umpan balik merah & bunyi salah hanya aktif di mode 'langsung'
+    if (modeLangsung) {
+      bunyiSalah();
+      efekSalahFocusBox();
+    }
   }
 
   state.barisAktif--;
 
   if (state.barisAktif <= 0) {
-    state.status = 'waiting';
+    if (state.config.pindahOtomatis === 'langsung') {
+      // Jeda 150ms agar jawaban terakhir sempat terbaca lalu langsung pindah & reset timer
+      state.status = 'transitioning';
+      clearInterval(state.timerId);
+      state.transitionTimeoutId = setTimeout(() => pindahKolom(), 150);
+    } else {
+      state.status = 'waiting';
+      statusBadge.textContent = 'Baris selesai — tunggu waktu habis';
+      statusBadge.classList.remove('hidden');
+      statusBadge.classList.add('waiting-badge');
+    }
   } else {
     perbaruiPosisiVertikal();
   }
@@ -153,10 +201,22 @@ function prosesInput(inputUser) {
 // 4. Alur Mulai, Keluar & Selesai
 function mulaiTes() {
   siapkanAudio();
+  bersihkanSemuaTimer();
 
-  state.config.jumlahKolom = parseInt(inputKolom.value, 10) || 5;
-  state.config.jumlahAngka = parseInt(inputBaris.value, 10) || 15;
-  state.config.durasiDetik = parseInt(inputWaktu.value, 10) || 15;
+  // Batasi angka agar tidak error kalau user input nilai aneh
+  const jumlahKolom = Math.min(50, Math.max(2, parseInt(inputKolom.value, 10) || 5));
+  const jumlahAngka = Math.min(60, Math.max(2, parseInt(inputBaris.value, 10) || 15));
+  const durasiDetik = Math.min(120, Math.max(3, parseInt(inputWaktu.value, 10) || 15));
+
+  inputKolom.value = jumlahKolom;
+  inputBaris.value = jumlahAngka;
+  inputWaktu.value = durasiDetik;
+
+  state.config.jumlahKolom = jumlahKolom;
+  state.config.jumlahAngka = jumlahAngka;
+  state.config.durasiDetik = durasiDetik;
+  state.config.modeKesalahan = selectKesalahan.value;
+  state.config.pindahOtomatis = selectPindah.value;
 
   state.kolomAktif = 0;
   state.barisAktif = state.config.jumlahAngka - 1;
@@ -164,6 +224,7 @@ function mulaiTes() {
   generateSoal();
   renderSemuaKolom();
   perbaruiPosisiHorizontal();
+  resetEfekFocusBox();
   displayWaktu.textContent = `${state.config.durasiDetik}s`;
   timerPill.classList.remove('warning');
 
@@ -177,20 +238,24 @@ function mulaiTes() {
 function keluarDariTes() {
   if (!confirm('Yakin ingin keluar dari tes? Progres saat ini tidak akan disimpan.')) return;
 
-  clearInterval(state.timerId);
-  clearInterval(state.countdownId);
+  bersihkanSemuaTimer();
   state.status = 'idle';
-  countdownBadge.classList.add('hidden');
+  statusBadge.classList.add('hidden');
+  statusBadge.classList.remove('waiting-badge');
   timerPill.classList.remove('warning');
+  resetEfekFocusBox();
 
   testScreen.classList.add('hidden');
   setupScreen.classList.remove('hidden');
 }
 
 function selesaikanTes() {
-  clearInterval(state.timerId);
-  clearInterval(state.countdownId);
+  bersihkanSemuaTimer();
   state.status = 'finished';
+  statusBadge.classList.add('hidden');
+  statusBadge.classList.remove('waiting-badge');
+  timerPill.classList.remove('warning');
+  resetEfekFocusBox();
 
   hitungDanTampilkanAnalisis();
 
@@ -206,6 +271,13 @@ presetButtons.forEach((btn) => {
     inputKolom.value = btn.dataset.kolom;
     inputBaris.value = btn.dataset.baris;
     inputWaktu.value = btn.dataset.waktu;
+  });
+});
+
+// Lepas highlight preset kalau user mengubah angka secara manual
+[inputKolom, inputBaris, inputWaktu].forEach((input) => {
+  input.addEventListener('input', () => {
+    presetButtons.forEach((b) => b.classList.remove('active'));
   });
 });
 
@@ -244,5 +316,5 @@ numpadButtons.forEach((btn) => {
   });
 });
 
-// Jalankan saat halaman pertama kali dibuka
+// Tampilkan riwayat saat halaman pertama kali dibuka
 renderRiwayat(ambilRiwayat());

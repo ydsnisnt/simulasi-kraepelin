@@ -4,6 +4,8 @@ const columnsWrapper = document.getElementById('columns-wrapper');
 const displayKolom = document.getElementById('display-kolom');
 const focusBox = document.getElementById('focus-box');
 const historyList = document.getElementById('history-list');
+const errorReviewList = document.getElementById('error-review-list');
+const errorReviewSubtitle = document.getElementById('error-review-subtitle');
 
 export function renderSemuaKolom() {
   columnsWrapper.innerHTML = '';
@@ -45,10 +47,10 @@ export function perbaruiPosisiVertikal() {
   kolomAktifEl.style.transform = `translateY(-${geserY}px)`;
 }
 
-export function tampilkanBadgeJawaban(kolom, baris, inputUser, isBenar) {
+export function tampilkanBadgeJawaban(kolom, baris, inputUser, tandaiSalah) {
   const itemAktifEl = document.getElementById(`item-${kolom}-${baris}`);
   const badge = document.createElement('span');
-  badge.className = isBenar ? 'answer-badge' : 'answer-badge wrong';
+  badge.className = tandaiSalah ? 'answer-badge wrong' : 'answer-badge';
   badge.textContent = inputUser;
   itemAktifEl.appendChild(badge);
 }
@@ -56,6 +58,10 @@ export function tampilkanBadgeJawaban(kolom, baris, inputUser, isBenar) {
 export function efekSalahFocusBox() {
   focusBox.classList.add('flash-wrong');
   setTimeout(() => focusBox.classList.remove('flash-wrong'), 180);
+}
+
+export function resetEfekFocusBox() {
+  focusBox.classList.remove('flash-wrong');
 }
 
 export function renderRiwayat(daftar) {
@@ -69,16 +75,81 @@ export function renderRiwayat(daftar) {
   daftar.forEach((item) => {
     const row = document.createElement('div');
     row.className = 'history-item';
-    row.innerHTML = `
-      <div class="history-meta">
-        <strong>Mode ${item.mode}</strong>
-        <span class="history-date">${item.tanggal}</span>
-      </div>
-      <div class="history-stats">
-        <div>Panker ${item.panker} • ${item.akurasi}%</div>
-        <span class="history-date">Ketahanan: ${item.hanker}</span>
-      </div>
-    `;
+
+    const meta = document.createElement('div');
+    meta.className = 'history-meta';
+
+    const title = document.createElement('strong');
+    title.textContent = `Mode ${item.mode}`;
+
+    const date = document.createElement('span');
+    date.className = 'history-date';
+    const labelModeSalah = item.modeSalah ? ` • ${item.modeSalah}` : '';
+    date.textContent = `${item.tanggal}${labelModeSalah}`;
+
+    meta.appendChild(title);
+    meta.appendChild(date);
+
+    const stats = document.createElement('div');
+    stats.className = 'history-stats';
+
+    const mainStat = document.createElement('div');
+    mainStat.textContent = `Panker ${item.panker} • ${item.akurasi}%`;
+
+    const subStat = document.createElement('span');
+    subStat.className = 'history-date';
+    subStat.textContent = `Ketahanan: ${item.hanker}`;
+
+    stats.appendChild(mainStat);
+    stats.appendChild(subStat);
+
+    row.appendChild(meta);
+    row.appendChild(stats);
     historyList.appendChild(row);
+  });
+}
+
+// Tampilkan daftar kesalahan per kolom di layar hasil
+export function renderRincianKesalahan(riwayatKolom) {
+  errorReviewList.innerHTML = '';
+  const totalSalah = riwayatKolom.reduce((acc, k) => acc + k.detailSalah.length, 0);
+
+  errorReviewSubtitle.textContent = totalSalah > 0 ? `${totalSalah} kesalahan ditemukan` : 'Sempurna';
+
+  if (totalSalah === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'error-empty';
+    empty.textContent = 'Tidak ada kesalahan! Semua jawaban benar.';
+    errorReviewList.appendChild(empty);
+    return;
+  }
+
+  riwayatKolom.forEach((kolom, idx) => {
+    if (kolom.detailSalah.length === 0) return;
+
+    const group = document.createElement('div');
+    group.className = 'error-col-group';
+
+    const heading = document.createElement('div');
+    heading.className = 'error-col-title';
+    heading.textContent = `Kolom ${idx + 1} (${kolom.detailSalah.length} salah)`;
+    group.appendChild(heading);
+
+    kolom.detailSalah.forEach((d) => {
+      const item = document.createElement('div');
+      item.className = 'error-item';
+
+      const soalText = document.createElement('span');
+      soalText.textContent = `Baris ${d.baris}: ${d.angkaBawah} + ${d.angkaAtas}`;
+
+      const jawabWrap = document.createElement('span');
+      jawabWrap.innerHTML = `Kamu: <span class="wrong-val">${d.inputUser}</span> | Benar: <span class="correct-val">${d.kunciJawaban}</span>`;
+
+      item.appendChild(soalText);
+      item.appendChild(jawabWrap);
+      group.appendChild(item);
+    });
+
+    errorReviewList.appendChild(group);
   });
 }

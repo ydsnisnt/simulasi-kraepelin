@@ -6,6 +6,10 @@ export function siapkanAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
+  // Wajib di browser HP agar audio tidak nyangkut dalam kondisi suspended
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
 }
 
 function mainkanNada(tipe, frekuensi, durasi, volume) {

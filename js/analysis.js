@@ -1,6 +1,6 @@
 import { state } from './state.js';
 import { simpanRiwayat, ambilRiwayat } from './storage.js';
-import { renderRiwayat } from './ui.js';
+import { renderRiwayat, renderRincianKesalahan } from './ui.js';
 
 export function hitungDanTampilkanAnalisis() {
   const jumlahKolom = state.riwayatKolom.length;
@@ -16,7 +16,7 @@ export function hitungDanTampilkanAnalisis() {
   // 2. Tianker (Ketelitian)
   const akurasi = totalTerjawab > 0 ? Math.round((totalBenar / totalTerjawab) * 100) : 0;
 
-  // 3. Janker (Keajegan)
+  // 3. Janker (Keajegan / Stabilitas)
   const maxJawab = Math.max(...daftarTerjawab);
   const minJawab = Math.min(...daftarTerjawab);
   const janker = maxJawab - minJawab;
@@ -37,7 +37,12 @@ export function hitungDanTampilkanAnalisis() {
   if (selisihTren > 0.5) statusHanker = 'Meningkat';
   else if (selisihTren < -0.5) statusHanker = 'Menurun';
 
-  // Tampilkan ke HTML
+  const labelModeSalah = state.config.modeKesalahan === 'langsung' ? 'Cek Langsung' : 'Cek Akhir';
+  const labelPindah = state.config.pindahOtomatis === 'langsung' ? 'Pindah Langsung' : 'Tunggu Waktu';
+
+  document.getElementById('result-mode-info').textContent = `${labelModeSalah} • ${labelPindah}`;
+
+  // Isi kartu 4 parameter
   document.getElementById('val-panker').textContent = panker;
   document.getElementById('desc-panker').textContent = `Total ${totalTerjawab} terjawab`;
 
@@ -50,7 +55,7 @@ export function hitungDanTampilkanAnalisis() {
   document.getElementById('val-hanker').textContent = statusHanker;
   document.getElementById('desc-hanker').textContent = `Awal ${rataAwal.toFixed(1)} → Akhir ${rataAkhir.toFixed(1)}`;
 
-  // Simpan ke localStorage & perbarui daftar di layar awal
+  // Simpan riwayat ke localStorage
   simpanRiwayat({
     tanggal: new Date().toLocaleDateString('id-ID', {
       day: 'numeric',
@@ -59,16 +64,20 @@ export function hitungDanTampilkanAnalisis() {
       minute: '2-digit',
     }),
     mode: `${state.config.jumlahKolom}K × ${state.config.jumlahAngka}B`,
+    modeSalah: labelModeSalah,
     panker,
     akurasi,
     hanker: statusHanker,
   });
   renderRiwayat(ambilRiwayat());
 
-  // Gambar Grafik Batang
+  // Render rincian semua kesalahan di layar hasil
+  renderRincianKesalahan(state.riwayatKolom);
+
+  // Gambar grafik batang
   const chartContainer = document.getElementById('result-chart');
   chartContainer.innerHTML = '';
-  const maksSoalPerKolom = state.config.jumlahAngka - 1;
+  const maksSoalPerKolom = Math.max(1, state.config.jumlahAngka - 1);
 
   daftarTerjawab.forEach((jumlah, idx) => {
     const persentaseTinggi = Math.round((jumlah / maksSoalPerKolom) * 100);
