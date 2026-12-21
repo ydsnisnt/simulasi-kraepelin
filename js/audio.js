@@ -6,7 +6,6 @@ export function siapkanAudio() {
   if (!audioCtx) {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   }
-  // Wajib di browser HP agar audio tidak nyangkut dalam kondisi suspended
   if (audioCtx.state === 'suspended') {
     audioCtx.resume();
   }
@@ -39,4 +38,17 @@ export function bunyiPindahKolom() {
 
 export function bunyiTikPeringatan() {
   mainkanNada('sine', 440, 0.07, 0.08);
+}
+
+// Efek getar halus khusus perangkat yang mendukung (Android)
+export function getarSalah() {
+  if (state.config.haptic && navigator.vibrate) {
+    navigator.vibrate(35);
+  }
+}
+
+export function getarPindah() {
+  if (state.config.haptic && navigator.vibrate) {
+    navigator.vibrate([20, 30, 20]);
+  }
 }

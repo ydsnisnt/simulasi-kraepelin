@@ -1,6 +1,22 @@
 import { state } from './state.js';
-import { siapkanAudio, bunyiSalah, bunyiPindahKolom, bunyiTikPeringatan } from './audio.js';
-import { ambilRiwayat, hapusSemuaRiwayat } from './storage.js';
+import {
+  siapkanAudio,
+  bunyiSalah,
+  bunyiPindahKolom,
+  bunyiTikPeringatan,
+  getarSalah,
+  getarPindah,
+} from './audio.js';
+import {
+  ambilRiwayat,
+  hapusSemuaRiwayat,
+  ambilStreak,
+  ambilRekorPanker,
+  ambilPengaturan,
+  simpanPengaturan,
+  ambilTema,
+  simpanTema,
+} from './storage.js';
 import {
   renderSemuaKolom,
   perbaruiPosisiHorizontal,
@@ -8,34 +24,177 @@ import {
   tampilkanBadgeJawaban,
   efekSalahFocusBox,
   resetEfekFocusBox,
+  renderStatistikUtama,
+  perbaruiRingkasanMode,
   renderRiwayat,
 } from './ui.js';
 import { hitungDanTampilkanAnalisis } from './analysis.js';
 
-// Elemen layar & pengaturan
+// Layar utama
 const setupScreen = document.getElementById('setup-screen');
 const testScreen = document.getElementById('test-screen');
 const resultScreen = document.getElementById('result-screen');
 
+// Top bar & Bottom Sheets
+const btnTheme = document.getElementById('btn-theme');
+const iconMoon = document.getElementById('icon-moon');
+const iconSun = document.getElementById('icon-sun');
+const btnOpenHistory = document.getElementById('btn-open-history');
+const btnOpenSettings = document.getElementById('btn-open-settings');
+const modeSummaryBtn = document.getElementById('mode-summary-btn');
+const settingsOverlay = document.getElementById('settings-overlay');
+const historyOverlay = document.getElementById('history-overlay');
+const btnCloseSettings = document.getElementById('btn-close-settings');
+const btnCloseHistory = document.getElementById('btn-close-history');
+
+// Form Pengaturan
 const inputKolom = document.getElementById('input-kolom');
 const inputBaris = document.getElementById('input-baris');
 const inputWaktu = document.getElementById('input-waktu');
 const selectKesalahan = document.getElementById('select-kesalahan');
 const selectPindah = document.getElementById('select-pindah');
-
+const toggleHaptic = document.getElementById('toggle-haptic');
 const presetButtons = document.querySelectorAll('.preset-btn');
+
+// Widget Pemanasan
+const warmupBox = document.getElementById('warmup-box');
+const warmupTop = document.getElementById('warmup-top');
+const warmupBottom = document.getElementById('warmup-bottom');
+const warmupAnswer = document.getElementById('warmup-answer');
+const warmupStatus = document.getElementById('warmup-status');
+const warmupKeys = document.querySelectorAll('.warmup-key');
+
+// Kontrol Tes & Hasil
 const btnMulai = document.getElementById('btn-mulai');
 const btnUlang = document.getElementById('btn-ulang');
 const btnKeluar = document.getElementById('btn-keluar');
 const btnMute = document.getElementById('btn-mute');
 const btnHapusRiwayat = document.getElementById('btn-hapus-riwayat');
-
 const displayWaktu = document.getElementById('display-waktu');
 const timerPill = document.getElementById('timer-pill');
 const statusBadge = document.getElementById('status-badge');
 const numpadButtons = document.querySelectorAll('.numpad-btn');
 
-// Helper untuk mematikan semua timer/timeout agar tidak bentrok
+// Data sementara untuk widget pemanasan
+const warmup = {
+  atas: 7,
+  bawah: 8,
+  terkunci: false,
+};
+
+// ==========================================
+// 1. TEMA (DARK MODE) & BOTTOM SHEETS
+// ==========================================
+function terapkanTema(tema) {
+  document.documentElement.setAttribute('data-theme', tema);
+  const isDark = tema === 'dark';
+  iconMoon.classList.toggle('hidden', isDark);
+  iconSun.classList.toggle('hidden', !isDark);
+  simpanTema(tema);
+}
+
+function bukaSheet(overlay) {
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+}
+
+function tutupSemuaSheet() {
+  [settingsOverlay, historyOverlay].forEach((overlay) => {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  });
+}
+
+function adaSheetTerbuka() {
+  return settingsOverlay.classList.contains('open') || historyOverlay.classList.contains('open');
+}
+
+// ==========================================
+// 2. AUTO-SAVE PENGATURAN & PRESET
+// ==========================================
+function muatPengaturanTersimpan() {
+  const tersimpan = ambilPengaturan();
+  if (tersimpan) {
+    Object.assign(state.config, tersimpan);
+  }
+
+  inputKolom.value = state.config.jumlahKolom;
+  inputBaris.value = state.config.jumlahAngka;
+  inputWaktu.value = state.config.durasiDetik;
+  selectKesalahan.value = state.config.modeKesalahan;
+  selectPindah.value = state.config.pindahOtomatis;
+  toggleHaptic.checked = state.config.haptic !== false;
+
+  sinkronHighlightPreset();
+  perbaruiRingkasanMode(state.config);
+}
+
+function bacaDanSimpanPengaturan() {
+  state.config.jumlahKolom = Math.min(50, Math.max(2, parseInt(inputKolom.value, 10) || 5));
+  state.config.jumlahAngka = Math.min(60, Math.max(2, parseInt(inputBaris.value, 10) || 15));
+  state.config.durasiDetik = Math.min(120, Math.max(3, parseInt(inputWaktu.value, 10) || 15));
+  state.config.modeKesalahan = selectKesalahan.value;
+  state.config.pindahOtomatis = selectPindah.value;
+  state.config.haptic = toggleHaptic.checked;
+
+  simpanPengaturan(state.config);
+  sinkronHighlightPreset();
+  perbaruiRingkasanMode(state.config);
+}
+
+function sinkronHighlightPreset() {
+  presetButtons.forEach((btn) => {
+    const cocok =
+      parseInt(btn.dataset.kolom, 10) === state.config.jumlahKolom &&
+      parseInt(btn.dataset.baris, 10) === state.config.jumlahAngka &&
+      parseInt(btn.dataset.waktu, 10) === state.config.durasiDetik;
+    btn.classList.toggle('active', cocok);
+  });
+}
+
+// ==========================================
+// 3. WIDGET PEMANASAN INTERAKTIF
+// ==========================================
+function acakSoalWarmup() {
+  warmup.atas = Math.floor(Math.random() * 10);
+  warmup.bawah = Math.floor(Math.random() * 10);
+  warmup.terkunci = false;
+
+  warmupTop.textContent = warmup.atas;
+  warmupBottom.textContent = warmup.bawah;
+  warmupAnswer.textContent = '?';
+  warmupBox.classList.remove('correct', 'wrong');
+  warmupStatus.textContent = 'Jumlahkan lalu ambil digit satuan';
+  warmupStatus.className = 'warmup-hint';
+}
+
+function prosesWarmup(angka) {
+  if (warmup.terkunci) return;
+  siapkanAudio();
+
+  const kunci = (warmup.atas + warmup.bawah) % 10;
+  warmupAnswer.textContent = angka;
+
+  if (angka === kunci) {
+    warmup.terkunci = true;
+    warmupBox.classList.remove('wrong');
+    warmupBox.classList.add('correct');
+    warmupStatus.textContent = `Benar! (${warmup.bawah} + ${warmup.atas} = ${warmup.bawah + warmup.atas})`;
+    warmupStatus.className = 'warmup-hint ok';
+    setTimeout(acakSoalWarmup, 420);
+  } else {
+    warmupBox.classList.add('wrong');
+    warmupStatus.textContent = 'Belum tepat, coba lagi';
+    warmupStatus.className = 'warmup-hint err';
+    bunyiSalah();
+    getarSalah();
+    setTimeout(() => warmupBox.classList.remove('wrong'), 220);
+  }
+}
+
+// ==========================================
+// 4. LOGIKA INTI TES KRAEPELIN
+// ==========================================
 function bersihkanSemuaTimer() {
   clearInterval(state.timerId);
   clearInterval(state.countdownId);
@@ -43,7 +202,6 @@ function bersihkanSemuaTimer() {
   clearTimeout(state.hideStatusTimeoutId);
 }
 
-// 1. Generate Soal
 function generateSoal() {
   state.soal = [];
   state.riwayatKolom = [];
@@ -58,7 +216,6 @@ function generateSoal() {
   }
 }
 
-// 2. Hitung Mundur Persiapan & Timer Kolom
 function mulaiHitungMundurPersiapan() {
   bersihkanSemuaTimer();
   state.status = 'countdown';
@@ -120,19 +277,19 @@ function pindahKolom() {
   statusBadge.classList.remove('waiting-badge');
 
   bunyiPindahKolom();
+  getarPindah();
 
   if (state.kolomAktif + 1 >= state.config.jumlahKolom) {
     selesaikanTes();
     return;
   }
 
-  // Kunci input 350ms saat kolom bergeser agar ketukan sisa tidak nyasar
   state.status = 'transitioning';
   state.kolomAktif++;
   state.barisAktif = state.config.jumlahAngka - 1;
 
   perbaruiPosisiHorizontal();
-  mulaiTimer(); // Timer selalu reset penuh ke durasi awal kolom baru
+  mulaiTimer();
 
   state.transitionTimeoutId = setTimeout(() => {
     if (state.status === 'transitioning') {
@@ -141,7 +298,6 @@ function pindahKolom() {
   }, 350);
 }
 
-// 3. Proses Input Jawaban
 function prosesInput(inputUser) {
   if (state.status !== 'running') return;
 
@@ -163,7 +319,6 @@ function prosesInput(inputUser) {
     dataKolom.benar++;
   } else {
     dataKolom.salah++;
-    // Selalu catat detail kesalahan untuk ditampilkan saat tes selesai
     dataKolom.detailSalah.push({
       baris: state.config.jumlahAngka - state.barisAktif,
       angkaBawah,
@@ -172,9 +327,9 @@ function prosesInput(inputUser) {
       inputUser,
     });
 
-    // Umpan balik merah & bunyi salah hanya aktif di mode 'langsung'
     if (modeLangsung) {
       bunyiSalah();
+      getarSalah();
       efekSalahFocusBox();
     }
   }
@@ -183,7 +338,6 @@ function prosesInput(inputUser) {
 
   if (state.barisAktif <= 0) {
     if (state.config.pindahOtomatis === 'langsung') {
-      // Jeda 150ms agar jawaban terakhir sempat terbaca lalu langsung pindah & reset timer
       state.status = 'transitioning';
       clearInterval(state.timerId);
       state.transitionTimeoutId = setTimeout(() => pindahKolom(), 150);
@@ -198,25 +352,18 @@ function prosesInput(inputUser) {
   }
 }
 
-// 4. Alur Mulai, Keluar & Selesai
+// ==========================================
+// 5. ALUR MULAI, KELUAR & SELESAI TES
+// ==========================================
 function mulaiTes() {
   siapkanAudio();
   bersihkanSemuaTimer();
+  tutupSemuaSheet();
+  bacaDanSimpanPengaturan();
 
-  // Batasi angka agar tidak error kalau user input nilai aneh
-  const jumlahKolom = Math.min(50, Math.max(2, parseInt(inputKolom.value, 10) || 5));
-  const jumlahAngka = Math.min(60, Math.max(2, parseInt(inputBaris.value, 10) || 15));
-  const durasiDetik = Math.min(120, Math.max(3, parseInt(inputWaktu.value, 10) || 15));
-
-  inputKolom.value = jumlahKolom;
-  inputBaris.value = jumlahAngka;
-  inputWaktu.value = durasiDetik;
-
-  state.config.jumlahKolom = jumlahKolom;
-  state.config.jumlahAngka = jumlahAngka;
-  state.config.durasiDetik = durasiDetik;
-  state.config.modeKesalahan = selectKesalahan.value;
-  state.config.pindahOtomatis = selectPindah.value;
+  inputKolom.value = state.config.jumlahKolom;
+  inputBaris.value = state.config.jumlahAngka;
+  inputWaktu.value = state.config.durasiDetik;
 
   state.kolomAktif = 0;
   state.barisAktif = state.config.jumlahAngka - 1;
@@ -258,26 +405,56 @@ function selesaikanTes() {
   resetEfekFocusBox();
 
   hitungDanTampilkanAnalisis();
+  renderStatistikUtama(ambilStreak(), ambilRekorPanker());
 
   testScreen.classList.add('hidden');
   resultScreen.classList.remove('hidden');
 }
 
-// 5. Event Listener
-presetButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    presetButtons.forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    inputKolom.value = btn.dataset.kolom;
-    inputBaris.value = btn.dataset.baris;
-    inputWaktu.value = btn.dataset.waktu;
+// ==========================================
+// 6. EVENT LISTENER
+// ==========================================
+btnTheme.addEventListener('click', () => {
+  const temaSekarang = document.documentElement.getAttribute('data-theme');
+  terapkanTema(temaSekarang === 'dark' ? 'light' : 'dark');
+});
+
+btnOpenSettings.addEventListener('click', () => bukaSheet(settingsOverlay));
+modeSummaryBtn.addEventListener('click', () => bukaSheet(settingsOverlay));
+btnOpenHistory.addEventListener('click', () => {
+  renderRiwayat(ambilRiwayat());
+  bukaSheet(historyOverlay);
+});
+
+btnCloseSettings.addEventListener('click', tutupSemuaSheet);
+btnCloseHistory.addEventListener('click', tutupSemuaSheet);
+
+// Tutup Bottom Sheet saat area gelap di luar panel diklik
+[settingsOverlay, historyOverlay].forEach((overlay) => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) tutupSemuaSheet();
   });
 });
 
-// Lepas highlight preset kalau user mengubah angka secara manual
-[inputKolom, inputBaris, inputWaktu].forEach((input) => {
-  input.addEventListener('input', () => {
-    presetButtons.forEach((b) => b.classList.remove('active'));
+// Preset & Auto-save pengaturan
+presetButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    inputKolom.value = btn.dataset.kolom;
+    inputBaris.value = btn.dataset.baris;
+    inputWaktu.value = btn.dataset.waktu;
+    bacaDanSimpanPengaturan();
+  });
+});
+
+[inputKolom, inputBaris, inputWaktu, selectKesalahan, selectPindah, toggleHaptic].forEach((el) => {
+  el.addEventListener('change', bacaDanSimpanPengaturan);
+});
+
+// Tombol angka di Widget Pemanasan
+warmupKeys.forEach((btn) => {
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    prosesWarmup(parseInt(btn.dataset.value, 10));
   });
 });
 
@@ -291,6 +468,7 @@ btnHapusRiwayat.addEventListener('click', () => {
   if (confirm('Hapus semua riwayat latihan?')) {
     hapusSemuaRiwayat();
     renderRiwayat([]);
+    renderStatistikUtama(ambilStreak(), ambilRekorPanker());
   }
 });
 
@@ -302,10 +480,26 @@ btnUlang.addEventListener('click', () => {
   setupScreen.classList.remove('hidden');
 });
 
+// Keyboard fisik: jalan untuk Tes maupun Widget Pemanasan di layar awal
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && adaSheetTerbuka()) {
+    tutupSemuaSheet();
+    return;
+  }
+
   if (e.repeat) return;
-  if (e.key >= '0' && e.key <= '9') {
-    prosesInput(parseInt(e.key, 10));
+  if (e.key < '0' || e.key > '9') return;
+
+  const angka = parseInt(e.key, 10);
+
+  if (!testScreen.classList.contains('hidden')) {
+    prosesInput(angka);
+    return;
+  }
+
+  const tagAktif = document.activeElement?.tagName;
+  if (!setupScreen.classList.contains('hidden') && !adaSheetTerbuka() && tagAktif !== 'INPUT' && tagAktif !== 'SELECT') {
+    prosesWarmup(angka);
   }
 });
 
@@ -316,5 +510,9 @@ numpadButtons.forEach((btn) => {
   });
 });
 
-// Tampilkan riwayat saat halaman pertama kali dibuka
+// Inisialisasi saat halaman pertama dibuka
+terapkanTema(ambilTema());
+muatPengaturanTersimpan();
 renderRiwayat(ambilRiwayat());
+renderStatistikUtama(ambilStreak(), ambilRekorPanker());
+acakSoalWarmup();

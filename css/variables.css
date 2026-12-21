@@ -1,5 +1,5 @@
 /* ========================================== */
-/* PALET WARNA (VARIABEL CSS)                 */
+/* PALET WARNA TERANG (DEFAULT)               */
 /* ========================================== */
 :root {
   --bg-outer: #e2e8f0;
@@ -14,6 +14,26 @@
   --danger-soft: rgba(220, 38, 38, 0.12);
   --warn: #b45309;
   --border: #cbd5e1;
+  --overlay: rgba(15, 23, 42, 0.45);
+}
+
+/* ========================================== */
+/* PALET WARNA GELAP (DARK MODE)              */
+/* ========================================== */
+[data-theme="dark"] {
+  --bg-outer: #020617;
+  --bg-app: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent-hover: #0d9488;
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --warn: #d97706;
+  --border: #334155;
+  --overlay: rgba(2, 6, 23, 0.7);
 }
 
 /* ========================================== */
@@ -31,6 +51,7 @@ body {
   color: var(--text-main);
   display: flex;
   justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .app-container {
@@ -41,7 +62,8 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  position: relative;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
 }
 
 .hidden {
@@ -72,17 +94,21 @@ body {
 }
 
 .primary-btn {
-  padding: 13px;
+  padding: 14px;
   font-size: 1rem;
   font-weight: 700;
   background-color: var(--accent);
   color: #ffffff;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .primary-btn:hover {
   background-color: var(--accent-hover);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
 }

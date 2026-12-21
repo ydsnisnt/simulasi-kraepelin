@@ -1,33 +1,243 @@
-#setup-screen {
-  padding: 20px;
+/* ========================================== */
+/* TOP BAR LAYAR AWAL                         */
+/* ========================================== */
+.home-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  line-height: 1.1;
+  color: var(--text-main);
+}
+
+.brand-tag {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.topbar-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.topbar-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* ========================================== */
+/* KONTEN UTAMA HOME SCREEN                   */
+/* ========================================== */
+.home-content {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 16px;
   overflow-y: auto;
 }
 
-.card-panel,
-.history-panel {
-  background-color: var(--bg-card);
-  padding: 18px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .section-label {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
 }
 
-/* Tombol Preset */
-.preset-section {
+/* Strip Pencapaian (Streak & Rekor) */
+.achievement-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat-pill {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
+  gap: 2px;
+}
+
+.stat-pill-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.stat-pill-value {
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+/* ========================================== */
+/* WIDGET PEMANASAN INTERAKTIF                */
+/* ========================================== */
+.warmup-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.warmup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+}
+
+.warmup-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.warmup-hint.ok {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.warmup-hint.err {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.warmup-focus {
+  margin: 0 auto;
+  padding: 12px 22px;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  background-color: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.warmup-focus.wrong {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.warmup-focus.correct {
+  transform: scale(1.03);
+}
+
+.warmup-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.warmup-arrow {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.warmup-answer {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--bg-card);
+  border: 1px dashed var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.warmup-keys {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.warmup-key {
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.warmup-key:active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+/* ========================================== */
+/* PANEL MULAI, PRESET & RINGKASAN MODE       */
+/* ========================================== */
+.start-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .preset-group {
@@ -37,13 +247,13 @@
 }
 
 .preset-btn {
-  padding: 9px 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background-color: var(--bg-app);
+  padding: 10px 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background-color: var(--bg-card);
   color: var(--text-main);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.15s ease;
 }
@@ -54,7 +264,115 @@
   color: var(--accent);
 }
 
-/* Form Pengaturan */
+.mode-summary-chip {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chip-edit-label {
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.start-btn {
+  padding: 15px;
+  font-size: 1.05rem;
+}
+
+/* ========================================== */
+/* BOTTOM SHEET (PENGATURAN & RIWAYAT)        */
+/* ========================================== */
+.sheet-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.sheet-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.bottom-sheet {
+  width: 100%;
+  max-height: 82%;
+  background-color: var(--bg-card);
+  border-top: 1px solid var(--border);
+  border-radius: 20px 20px 0 0;
+  padding: 10px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transform: translateY(100%);
+  transition: transform 0.24s ease-out;
+}
+
+.sheet-overlay.open .bottom-sheet {
+  transform: translateY(0);
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--border);
+  margin: 0 auto;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sheet-title {
+  font-size: 1.1rem;
+  color: var(--text-main);
+}
+
+.sheet-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sheet-close-btn {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+/* Form di dalam Bottom Sheet Pengaturan */
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -68,7 +386,7 @@
 }
 
 .form-group label {
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--text-main);
 }
@@ -76,7 +394,7 @@
 .form-group input,
 .form-group select {
   padding: 10px 12px;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   border: 1px solid var(--border);
   border-radius: 8px;
   background-color: var(--bg-app);
@@ -90,18 +408,42 @@
   border-color: transparent;
 }
 
-/* Riwayat Skor */
-.history-header {
+.toggle-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-app);
+  cursor: pointer;
 }
 
+.toggle-row strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+
+.toggle-row small {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Riwayat di dalam Bottom Sheet Riwayat */
 .text-btn {
   background: none;
   border: none;
   color: var(--danger);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -113,16 +455,16 @@
 }
 
 .history-empty {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
   text-align: center;
-  padding: 8px 0;
+  padding: 18px 0;
 }
 
 .history-item {
   background-color: var(--bg-app);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 10px 12px;
   display: flex;
   justify-content: space-between;

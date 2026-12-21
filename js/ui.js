@@ -6,6 +6,9 @@ const focusBox = document.getElementById('focus-box');
 const historyList = document.getElementById('history-list');
 const errorReviewList = document.getElementById('error-review-list');
 const errorReviewSubtitle = document.getElementById('error-review-subtitle');
+const statStreak = document.getElementById('stat-streak');
+const statBestPanker = document.getElementById('stat-best-panker');
+const modeSummaryText = document.getElementById('mode-summary-text');
 
 export function renderSemuaKolom() {
   columnsWrapper.innerHTML = '';
@@ -64,6 +67,17 @@ export function resetEfekFocusBox() {
   focusBox.classList.remove('flash-wrong');
 }
 
+export function renderStatistikUtama(streak, rekorPanker) {
+  statStreak.textContent = `${streak} Hari`;
+  statBestPanker.textContent = rekorPanker !== null ? rekorPanker : '-';
+}
+
+export function perbaruiRingkasanMode(config) {
+  const labelSalah = config.modeKesalahan === 'langsung' ? 'Cek Langsung' : 'Cek Akhir';
+  const labelPindah = config.pindahOtomatis === 'langsung' ? 'Pindah Langsung' : 'Tunggu Waktu';
+  modeSummaryText.textContent = `${config.jumlahKolom}K × ${config.jumlahAngka}B • ${config.durasiDetik}dtk • ${labelSalah} • ${labelPindah}`;
+}
+
 export function renderRiwayat(daftar) {
   historyList.innerHTML = '';
 
@@ -109,7 +123,6 @@ export function renderRiwayat(daftar) {
   });
 }
 
-// Tampilkan daftar kesalahan per kolom di layar hasil
 export function renderRincianKesalahan(riwayatKolom) {
   errorReviewList.innerHTML = '';
   const totalSalah = riwayatKolom.reduce((acc, k) => acc + k.detailSalah.length, 0);

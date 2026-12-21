@@ -4,81 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulasi Tes Kraepelin</title>
-  <!-- Panggil 4 file CSS langsung agar tidak gagal berantai di HP/GitHub Pages -->
-  <link rel="stylesheet" href="css/variables.css?v=2">
-  <link rel="stylesheet" href="css/setup.css?v=2">
-  <link rel="stylesheet" href="css/test.css?v=2">
-  <link rel="stylesheet" href="css/result.css?v=2">
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/setup.css?v=3">
+  <link rel="stylesheet" href="css/test.css?v=3">
+  <link rel="stylesheet" href="css/result.css?v=3">
 </head>
 <body>
 
   <div class="app-container">
 
     <!-- ========================================== -->
-    <!-- LAYAR 1: MENU PENGATURAN & RIWAYAT         -->
+    <!-- LAYAR 1: HOME SCREEN (SIMPEL & INTERAKTIF) -->
     <!-- ========================================== -->
     <section id="setup-screen" class="screen">
-      <div class="header-brand">
-        <h1 class="title">Simulasi Kraepelin</h1>
-        <p class="subtitle">Latihan kecepatan, ketelitian, dan ketahanan kerja</p>
-      </div>
 
-      <div class="card-panel">
-        <!-- 3 Preset Mode Latihan -->
-        <div class="preset-section">
-          <span class="section-label">Pilih Preset Cepat:</span>
+      <!-- Top Bar: Nama Aplikasi + 3 Tombol Aksi (Tema, Riwayat, Pengaturan) -->
+      <header class="home-topbar">
+        <div class="brand-lockup">
+          <!-- Tempat mengganti dengan logo buatanmu di folder assets/ nanti -->
+          <div class="brand-mark">K</div>
+          <div>
+            <h1 class="brand-name">Kraepelin</h1>
+            <p class="brand-tag">Simulasi Latihan</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Tombol Mode Gelap / Terang -->
+          <button type="button" id="btn-theme" class="topbar-btn" title="Ganti Tema" aria-label="Ganti Tema">
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/>
+            </svg>
+            <svg id="icon-sun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+            </svg>
+          </button>
+
+          <!-- Tombol Buka Riwayat -->
+          <button type="button" id="btn-open-history" class="topbar-btn" title="Riwayat Skor" aria-label="Riwayat Skor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 20V10M12 20V4M6 20v-6"/>
+            </svg>
+          </button>
+
+          <!-- Tombol Buka Pengaturan -->
+          <button type="button" id="btn-open-settings" class="topbar-btn" title="Pengaturan" aria-label="Pengaturan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Konten Utama Home -->
+      <div class="home-content">
+
+        <!-- Strip Pencapaian Ringkas: Streak & Rekor Panker -->
+        <div class="achievement-strip">
+          <div class="stat-pill">
+            <span class="stat-pill-label">Streak Harian</span>
+            <strong id="stat-streak" class="stat-pill-value">0 Hari</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">Rekor Panker</span>
+            <strong id="stat-best-panker" class="stat-pill-value">-</strong>
+          </div>
+        </div>
+
+        <!-- Widget Pemanasan Interaktif (Mini-Demo) -->
+        <div class="warmup-card">
+          <div class="warmup-header">
+            <span class="section-label">Pemanasan Cepat</span>
+            <span id="warmup-status" class="warmup-hint">Jumlahkan lalu ambil digit satuan</span>
+          </div>
+
+          <div id="warmup-box" class="warmup-focus">
+            <div class="warmup-pair">
+              <span id="warmup-top">7</span>
+              <span id="warmup-bottom">8</span>
+            </div>
+            <div class="warmup-arrow">→</div>
+            <div id="warmup-answer" class="warmup-answer">?</div>
+          </div>
+
+          <!-- Tombol angka ringkas untuk dicoba di HP maupun PC -->
+          <div class="warmup-keys">
+            <button type="button" class="warmup-key" data-value="1">1</button>
+            <button type="button" class="warmup-key" data-value="2">2</button>
+            <button type="button" class="warmup-key" data-value="3">3</button>
+            <button type="button" class="warmup-key" data-value="4">4</button>
+            <button type="button" class="warmup-key" data-value="5">5</button>
+            <button type="button" class="warmup-key" data-value="6">6</button>
+            <button type="button" class="warmup-key" data-value="7">7</button>
+            <button type="button" class="warmup-key" data-value="8">8</button>
+            <button type="button" class="warmup-key" data-value="9">9</button>
+            <button type="button" class="warmup-key" data-value="0">0</button>
+          </div>
+        </div>
+
+        <!-- Aksi Mulai: 3 Preset + Ringkasan Mode + Tombol Mulai -->
+        <div class="start-panel">
           <div class="preset-group">
             <button type="button" class="preset-btn active" data-kolom="5" data-baris="15" data-waktu="15">Cepat</button>
             <button type="button" class="preset-btn" data-kolom="20" data-baris="30" data-waktu="15">Menengah</button>
             <button type="button" class="preset-btn" data-kolom="50" data-baris="45" data-waktu="15">Standar</button>
           </div>
+
+          <!-- Chip ringkasan pengaturan aktif (diklik = buka Bottom Sheet Pengaturan) -->
+          <button type="button" id="mode-summary-btn" class="mode-summary-chip">
+            <span id="mode-summary-text">5K × 15B • 15dtk • Cek Langsung • Pindah Langsung</span>
+            <span class="chip-edit-label">Ubah</span>
+          </button>
+
+          <button id="btn-mulai" class="primary-btn start-btn">Mulai Tes</button>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="input-kolom">Jumlah Kolom</label>
-            <input type="number" id="input-kolom" value="5" min="2" max="50">
-          </div>
-
-          <div class="form-group">
-            <label for="input-baris">Angka / Kolom</label>
-            <input type="number" id="input-baris" value="15" min="2" max="60">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="input-waktu">Waktu per Kolom (detik)</label>
-          <input type="number" id="input-waktu" value="15" min="3" max="120">
-        </div>
-
-        <!-- FITUR BARU: Mode Tampilan Kesalahan -->
-        <div class="form-group">
-          <label for="select-kesalahan">Mode Kesalahan</label>
-          <select id="select-kesalahan">
-            <option value="langsung">Terlihat langsung saat tes (warna & suara)</option>
-            <option value="akhir">Terlihat setelah tes selesai (mode realistis)</option>
-          </select>
-        </div>
-
-        <!-- FITUR BARU: Perilaku Saat Baris Selesai Duluan -->
-        <div class="form-group">
-          <label for="select-pindah">Saat Baris Selesai Sebelum Waktu Habis</label>
-          <select id="select-pindah">
-            <option value="langsung">Langsung pindah kolom (timer reset)</option>
-            <option value="tunggu">Tunggu waktu kolom habis</option>
-          </select>
-        </div>
-
-        <button id="btn-mulai" class="primary-btn">Mulai Tes</button>
-      </div>
-
-      <!-- Riwayat Skor -->
-      <div class="history-panel">
-        <div class="history-header">
-          <span class="section-label">Riwayat Latihan Terakhir</span>
-          <button type="button" id="btn-hapus-riwayat" class="text-btn">Hapus</button>
-        </div>
-        <div id="history-list" class="history-list"></div>
       </div>
     </section>
 
@@ -98,18 +140,15 @@
         </div>
       </header>
 
-      <!-- Wrapper tanpa mask agar badge status & focus box tetap tajam -->
       <div class="test-stage">
         <div id="status-badge" class="status-badge hidden">Bersiap: 3</div>
         <div id="focus-box" class="focus-box"></div>
 
-        <!-- Area angka saja yang diberi efek pudar atas-bawah -->
         <main class="test-area">
           <div id="columns-wrapper" class="columns-wrapper"></div>
         </main>
       </div>
 
-      <!-- Custom Numpad (otomatis sembunyi di PC/laptop) -->
       <div class="numpad" id="custom-numpad">
         <button type="button" class="numpad-btn" data-value="1">1</button>
         <button type="button" class="numpad-btn" data-value="2">2</button>
@@ -164,7 +203,6 @@
         <div id="result-chart" class="chart-container"></div>
       </div>
 
-      <!-- FITUR BARU: Daftar Rincian Kesalahan Setelah Tes Selesai -->
       <div class="error-review-card">
         <div class="error-review-header">
           <span class="metric-label">Rincian Kesalahan</span>
@@ -176,8 +214,84 @@
       <button id="btn-ulang" class="primary-btn">Kembali ke Menu</button>
     </section>
 
+    <!-- ========================================== -->
+    <!-- BOTTOM SHEET 1: PENGATURAN TES             -->
+    <!-- ========================================== -->
+    <div id="settings-overlay" class="sheet-overlay" aria-hidden="true">
+      <div class="bottom-sheet" role="dialog" aria-label="Pengaturan Tes">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Pengaturan Tes</h2>
+          <button type="button" id="btn-close-settings" class="sheet-close-btn">Selesai</button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="input-kolom">Jumlah Kolom</label>
+              <input type="number" id="input-kolom" value="5" min="2" max="50">
+            </div>
+
+            <div class="form-group">
+              <label for="input-baris">Angka / Kolom</label>
+              <input type="number" id="input-baris" value="15" min="2" max="60">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-waktu">Waktu per Kolom (detik)</label>
+            <input type="number" id="input-waktu" value="15" min="3" max="120">
+          </div>
+
+          <div class="form-group">
+            <label for="select-kesalahan">Mode Kesalahan</label>
+            <select id="select-kesalahan">
+              <option value="langsung">Terlihat langsung saat tes (warna & suara)</option>
+              <option value="akhir">Terlihat setelah tes selesai (mode realistis)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="select-pindah">Saat Baris Selesai Sebelum Waktu Habis</label>
+            <select id="select-pindah">
+              <option value="langsung">Langsung pindah kolom (timer reset)</option>
+              <option value="tunggu">Tunggu waktu kolom habis</option>
+            </select>
+          </div>
+
+          <label class="toggle-row" for="toggle-haptic">
+            <div>
+              <strong>Getar Halus di HP (Haptic)</strong>
+              <small>Bergetar singkat saat salah atau pindah kolom</small>
+            </div>
+            <input type="checkbox" id="toggle-haptic" checked>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BOTTOM SHEET 2: RIWAYAT LATIHAN            -->
+    <!-- ========================================== -->
+    <div id="history-overlay" class="sheet-overlay" aria-hidden="true">
+      <div class="bottom-sheet" role="dialog" aria-label="Riwayat Latihan">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Riwayat Latihan</h2>
+          <div class="sheet-header-actions">
+            <button type="button" id="btn-hapus-riwayat" class="text-btn">Hapus</button>
+            <button type="button" id="btn-close-history" class="sheet-close-btn">Tutup</button>
+          </div>
+        </div>
+
+        <div class="sheet-body">
+          <div id="history-list" class="history-list"></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
-  <script type="module" src="js/main.js?v=2"></script>
+  <script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

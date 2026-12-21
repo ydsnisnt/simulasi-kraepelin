@@ -1,8 +1,12 @@
-// Konstanta ukuran (harus sama dengan CSS di css/test.css)
 export const TINGGI_ANGKA = 60;
 export const LEBAR_KOLOM = 100;
 export const JARAK_KOLOM = 30;
+
+// Kunci penyimpanan di localStorage
 export const STORAGE_KEY = 'kraepelin_riwayat_skor';
+export const CONFIG_KEY = 'kraepelin_pengaturan';
+export const THEME_KEY = 'kraepelin_tema';
+export const STREAK_KEY = 'kraepelin_streak';
 
 export const state = {
   config: {
@@ -11,13 +15,14 @@ export const state = {
     durasiDetik: 15,
     modeKesalahan: 'langsung',   // 'langsung' | 'akhir'
     pindahOtomatis: 'langsung',  // 'langsung' | 'tunggu'
+    haptic: true,                // Getar halus di HP Android
   },
   soal: [],
-  riwayatKolom: [],              // [{ terjawab, benar, salah, detailSalah: [] }]
+  riwayatKolom: [],
   kolomAktif: 0,
   barisAktif: 0,
   sisaWaktu: 15,
-  status: 'idle',                // 'idle' | 'countdown' | 'running' | 'transitioning' | 'waiting' | 'finished'
+  status: 'idle',
   isMuted: false,
   timerId: null,
   countdownId: null,
