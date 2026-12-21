@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi Tes Kraepelin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ========================================== -->
+    <!-- LAYAR 1: MENU PENGATURAN AWAL              -->
+    <!-- ========================================== -->
+    <section id="setup-screen" class="screen">
+      <div class="header-brand">
+        <h1 class="title">Simulasi Kraepelin</h1>
+        <p class="subtitle">Latihan kecepatan, ketelitian, dan ketahanan kerja</p>
+      </div>
+
+      <div class="card-panel">
+        <div class="form-group">
+          <label for="input-kolom">Jumlah Kolom</label>
+          <input type="number" id="input-kolom" value="6" min="2" max="50">
+        </div>
+
+        <div class="form-group">
+          <label for="input-baris">Jumlah Angka per Kolom</label>
+          <input type="number" id="input-baris" value="15" min="5" max="60">
+        </div>
+
+        <div class="form-group">
+          <label for="input-waktu">Waktu per Kolom (detik)</label>
+          <input type="number" id="input-waktu" value="15" min="5" max="120">
+        </div>
+
+        <button id="btn-mulai" class="primary-btn">Mulai Tes</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LAYAR 2: AREA TES                          -->
+    <!-- ========================================== -->
+    <section id="test-screen" class="screen hidden">
+      <header class="info-bar">
+        <div class="info-pill">Kolom <strong id="display-kolom">1 / 6</strong></div>
+        <div class="info-pill timer-pill">Waktu <strong id="display-waktu">15s</strong></div>
+      </header>
+
+      <main class="test-area">
+        <!-- Kotak sorotan fokus tengah -->
+        <div id="focus-box" class="focus-box"></div>
+
+        <!-- Wadah semua kolom yang bergeser horizontal -->
+        <div id="columns-wrapper" class="columns-wrapper"></div>
+      </main>
+
+      <!-- Custom Numpad (Otomatis sembunyi di PC via CSS) -->
+      <div class="numpad" id="custom-numpad">
+        <button class="numpad-btn" data-value="1">1</button>
+        <button class="numpad-btn" data-value="2">2</button>
+        <button class="numpad-btn" data-value="3">3</button>
+        <button class="numpad-btn" data-value="4">4</button>
+        <button class="numpad-btn" data-value="5">5</button>
+        <button class="numpad-btn" data-value="6">6</button>
+        <button class="numpad-btn" data-value="7">7</button>
+        <button class="numpad-btn" data-value="8">8</button>
+        <button class="numpad-btn" data-value="9">9</button>
+        <button class="numpad-btn btn-zero" data-value="0">0</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LAYAR 3: HASIL & ANALISIS KRAEPELIN        -->
+    <!-- ========================================== -->
+    <section id="result-screen" class="screen hidden">
+      <div class="result-header">
+        <h2 class="title">Analisis Hasil Tes</h2>
+        <p class="subtitle">Ringkasan 4 parameter standar Kraepelin</p>
+      </div>
+
+      <!-- Grid 2x2 untuk 4 Parameter Kraepelin -->
+      <div class="analysis-grid">
+        <div class="metric-card">
+          <span class="metric-label">Panker (Kecepatan)</span>
+          <strong id="val-panker" class="metric-value">0</strong>
+          <small id="desc-panker" class="metric-desc">Rata-rata / kolom</small>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Tianker (Ketelitian)</span>
+          <strong id="val-tianker" class="metric-value">0%</strong>
+          <small id="desc-tianker" class="metric-desc">0 salah</small>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Janker (Keajegan)</span>
+          <strong id="val-janker" class="metric-value">0</strong>
+          <small id="desc-janker" class="metric-desc">Selisih max - min</small>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Hanker (Ketahanan)</span>
+          <strong id="val-hanker" class="metric-value">Stabil</strong>
+          <small id="desc-hanker" class="metric-desc">Tren awal vs akhir</small>
+        </div>
+      </div>
+
+      <!-- Grafik Batang Sederhana: Jumlah Jawaban per Kolom -->
+      <div class="chart-card">
+        <span class="metric-label">Grafik Kecepatan per Kolom</span>
+        <div id="result-chart" class="chart-container">
+          <!-- Batang grafik akan dibuat otomatis oleh JavaScript -->
+        </div>
+      </div>
+
+      <button id="btn-ulang" class="primary-btn">Atur Ulang & Coba Lagi</button>
+    </section>
+
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
