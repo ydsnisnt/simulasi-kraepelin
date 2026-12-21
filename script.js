@@ -168,7 +168,6 @@ function mulaiTimer() {
 }
 
 function pindahKolom() {
-  // Putar suara bip penanda pindah kolom
   bunyiPindahKolom();
 
   if (state.kolomAktif + 1 >= state.config.jumlahKolom) {
@@ -176,12 +175,22 @@ function pindahKolom() {
     return;
   }
 
+  // 1. KUNCI INPUT sementara agar ketukan sisa kolom lama diabaikan
+  state.status = 'transitioning';
+
+  // 2. Pindahkan data ke kolom baru & jalankan animasi geser
   state.kolomAktif++;
   state.barisAktif = state.config.jumlahAngka - 1;
-  state.status = 'running';
-
   perbaruiPosisiHorizontal();
   mulaiTimer();
+
+  // 3. BUKA KUNCI INPUT setelah 350ms (saat animasi geser selesai)
+  setTimeout(() => {
+    // Pastikan tes belum selesai sebelum membuka kunci kembali
+    if (state.status === 'transitioning') {
+      state.status = 'running';
+    }
+  }, 350);
 }
 
 // ==========================================
@@ -351,6 +360,8 @@ btnUlang.addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (e.repeat) return; // Cegah input beruntun jika tombol tidak sengaja ditahan
+
   if (e.key >= '0' && e.key <= '9') {
     prosesInput(parseInt(e.key, 10));
   }
