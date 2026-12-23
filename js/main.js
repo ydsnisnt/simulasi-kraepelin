@@ -29,13 +29,16 @@ import {
 } from './ui.js';
 import { hitungDanTampilkanAnalisis } from './analysis.js';
 
-// Shell & Panel Utama
+// Shell & Views
 const dashboardShell = document.getElementById('dashboard-shell');
 const testScreen = document.getElementById('test-screen');
-const panelHome = document.getElementById('panel-home');
-const panelSim = document.getElementById('panel-sim');
-const panelResult = document.getElementById('panel-result');
-const allNavButtons = document.querySelectorAll('.nav-pill-btn');
+const viewMap = {
+  home: document.getElementById('view-home'),
+  sim: document.getElementById('view-sim'),
+  warmup: document.getElementById('view-warmup'),
+  result: document.getElementById('view-result'),
+};
+const allNavButtons = document.querySelectorAll('[data-nav], [data-action]');
 
 // Overlay / Bottom Sheets
 const settingsOverlay = document.getElementById('settings-overlay');
@@ -51,7 +54,7 @@ const selectKesalahan = document.getElementById('select-kesalahan');
 const selectPindah = document.getElementById('select-pindah');
 const toggleHaptic = document.getElementById('toggle-haptic');
 
-// Tombol Panel Kiri & Tengah
+// Kontrol Simulasi & Hasil
 const presetButtons = document.querySelectorAll('.preset-btn');
 const durationChips = document.querySelectorAll('.duration-chip');
 const quickErrorModeBtn = document.getElementById('quick-error-mode');
@@ -68,6 +71,7 @@ const warmupTop = document.getElementById('warmup-top');
 const warmupBottom = document.getElementById('warmup-bottom');
 const warmupAnswer = document.getElementById('warmup-answer');
 const warmupStatus = document.getElementById('warmup-status');
+const warmupStreak = document.getElementById('warmup-streak');
 const warmupKeys = document.querySelectorAll('.warmup-key');
 
 // Kontrol Area Tes
@@ -78,41 +82,31 @@ const timerPill = document.getElementById('timer-pill');
 const statusBadge = document.getElementById('status-badge');
 const numpadButtons = document.querySelectorAll('.numpad-btn');
 
+let activeView = 'home';
+
 const warmup = {
   atas: 7,
   bawah: 8,
+  benar: 0,
   terkunci: false,
 };
 
 // ==========================================
-// 1. NAVIGASI PANEL & BOTTOM SHEETS
+// 1. NAVIGASI 1 LAYAR FOKUS & BOTTOM SHEETS
 // ==========================================
-function aktifkanPanel(namaPanel) {
-  const petaPanel = {
-    home: panelHome,
-    sim: panelSim,
-    result: panelResult,
-  };
+function aktifkanHalaman(namaView) {
+  if (!viewMap[namaView]) return;
+  activeView = namaView;
 
-  Object.entries(petaPanel).forEach(([key, el]) => {
-    el.classList.toggle('is-active-mobile', key === namaPanel);
-    el.classList.remove('panel-highlight');
+  Object.entries(viewMap).forEach(([key, el]) => {
+    el.classList.toggle('is-active', key === namaView);
   });
 
-  allNavButtons.forEach((btn) => {
-    if (btn.dataset.nav) {
-      btn.classList.toggle('is-active', btn.dataset.nav === namaPanel);
-    }
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.nav === namaView);
   });
 
-  const targetEl = petaPanel[namaPanel];
-  if (targetEl && window.innerWidth >= 768) {
-    targetEl.classList.add('panel-highlight');
-    targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    setTimeout(() => targetEl.classList.remove('panel-highlight'), 900);
-  } else {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function bukaSheet(overlay) {
@@ -181,7 +175,7 @@ function sinkronKontrolCepat() {
 }
 
 // ==========================================
-// 3. WIDGET PEMANASAN INTERAKTIF
+// 3. HALAMAN PEMANASAN CEPAT
 // ==========================================
 function acakSoalWarmup() {
   warmup.atas = Math.floor(Math.random() * 10);
@@ -192,7 +186,7 @@ function acakSoalWarmup() {
   warmupBottom.textContent = String(warmup.bawah);
   warmupAnswer.textContent = '?';
   warmupBox.classList.remove('correct', 'wrong');
-  warmupStatus.textContent = 'Ambil digit satuan';
+  warmupStatus.textContent = 'Jumlahkan lalu ambil digit satuan';
   warmupStatus.className = 'warmup-hint';
 }
 
@@ -205,11 +199,13 @@ function prosesWarmup(angka) {
 
   if (angka === kunci) {
     warmup.terkunci = true;
+    warmup.benar++;
+    warmupStreak.textContent = `${warmup.benar} Benar`;
     warmupBox.classList.remove('wrong');
     warmupBox.classList.add('correct');
-    warmupStatus.textContent = `Tepat! (${warmup.bawah}+${warmup.atas}=${warmup.bawah + warmup.atas})`;
+    warmupStatus.textContent = `Tepat! (${warmup.bawah} + ${warmup.atas} = ${warmup.bawah + warmup.atas})`;
     warmupStatus.className = 'warmup-hint ok';
-    setTimeout(acakSoalWarmup, 420);
+    setTimeout(acakSoalWarmup, 400);
   } else {
     warmupBox.classList.add('wrong');
     warmupStatus.textContent = 'Belum tepat, coba lagi';
@@ -422,7 +418,7 @@ function keluarDariTes() {
 
   testScreen.classList.add('hidden');
   dashboardShell.classList.remove('hidden');
-  aktifkanPanel('home');
+  aktifkanHalaman('home');
 }
 
 function selesaikanTes() {
@@ -437,38 +433,41 @@ function selesaikanTes() {
 
   testScreen.classList.add('hidden');
   dashboardShell.classList.remove('hidden');
-  aktifkanPanel('result');
+  aktifkanHalaman('result');
 }
 
 // ==========================================
-// 6. EVENT LISTENER (SEMUA KONTROL AKTIF)
+// 6. EVENT LISTENER
 // ==========================================
-// Navigasi Bawah (Desktop & Mobile)
 allNavButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     if (btn.dataset.nav) {
-      aktifkanPanel(btn.dataset.nav);
+      aktifkanHalaman(btn.dataset.nav);
     } else if (btn.dataset.action === 'history') {
       renderRiwayat(ambilRiwayat());
       bukaSheet(historyOverlay);
+    } else if (btn.dataset.action === 'guide') {
+      bukaSheet(guideOverlay);
     } else if (btn.dataset.action === 'settings') {
       bukaSheet(settingsOverlay);
     }
   });
 });
 
-// Quick Access Panel Kiri
-document.getElementById('qa-start').addEventListener('click', () => aktifkanPanel('sim'));
+// Quick Access di Beranda
+document.getElementById('qa-start').addEventListener('click', () => aktifkanHalaman('sim'));
+document.getElementById('qa-warmup').addEventListener('click', () => aktifkanHalaman('warmup'));
 document.getElementById('qa-guide').addEventListener('click', () => bukaSheet(guideOverlay));
 document.getElementById('qa-history').addEventListener('click', () => {
   renderRiwayat(ambilRiwayat());
   bukaSheet(historyOverlay);
 });
-document.getElementById('qa-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
 
-// Tombol Ikon & Pengaturan di Ketiga Panel
+// Tombol Kembali, Pengaturan & Panduan
 document.getElementById('btn-home-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
-document.getElementById('btn-sim-back').addEventListener('click', () => aktifkanPanel('home'));
+document.getElementById('btn-sim-back').addEventListener('click', () => aktifkanHalaman('home'));
+document.getElementById('btn-warmup-back').addEventListener('click', () => aktifkanHalaman('home'));
+document.getElementById('btn-warmup-to-sim').addEventListener('click', () => aktifkanHalaman('sim'));
 document.getElementById('btn-sim-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
 document.getElementById('mode-summary-btn').addEventListener('click', () => bukaSheet(settingsOverlay));
 document.getElementById('btn-sim-filter').addEventListener('click', () => bukaSheet(settingsOverlay));
@@ -489,7 +488,7 @@ document.getElementById('btn-close-guide').addEventListener('click', tutupSemuaS
   });
 });
 
-// Preset, Durasi & Toggle Cepat di Panel Tengah
+// Preset, Durasi & Toggle Cepat
 presetButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     inputKolom.value = btn.dataset.kolom;
@@ -524,7 +523,7 @@ inputNama.addEventListener('input', bacaDanSimpanPengaturan);
 btnMulai.addEventListener('click', mulaiTes);
 btnQuickStartHero.addEventListener('click', mulaiTes);
 btnUlangiTes.addEventListener('click', mulaiTes);
-btnKembaliDashboard.addEventListener('click', () => aktifkanPanel('home'));
+btnKembaliDashboard.addEventListener('click', () => aktifkanHalaman('home'));
 
 btnCopyResult.addEventListener('click', async () => {
   const terakhir = ambilHasilTerakhir();
@@ -544,7 +543,6 @@ btnCopyResult.addEventListener('click', async () => {
   }
 });
 
-// Hapus Riwayat
 document.getElementById('btn-hapus-riwayat').addEventListener('click', () => {
   if (confirm('Hapus semua riwayat latihan dan hasil terakhir?')) {
     hapusSemuaRiwayat();
@@ -554,7 +552,6 @@ document.getElementById('btn-hapus-riwayat').addEventListener('click', () => {
   }
 });
 
-// Kontrol Tes & Mute
 btnKeluar.addEventListener('click', keluarDariTes);
 
 btnMute.addEventListener('click', () => {
@@ -563,7 +560,6 @@ btnMute.addEventListener('click', () => {
   btnMute.classList.toggle('muted', state.isMuted);
 });
 
-// Input Pemanasan & Numpad Tes
 warmupKeys.forEach((btn) => {
   btn.addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -578,7 +574,7 @@ numpadButtons.forEach((btn) => {
   });
 });
 
-// Keyboard Fisik (PC/Laptop)
+// Keyboard Fisik: aktif saat Tes atau saat membuka halaman Pemanasan
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && adaSheetTerbuka()) {
     tutupSemuaSheet();
@@ -596,14 +592,12 @@ window.addEventListener('keydown', (e) => {
   }
 
   const tagAktif = document.activeElement?.tagName;
-  if (!adaSheetTerbuka() && tagAktif !== 'INPUT' && tagAktif !== 'SELECT') {
+  if (activeView === 'warmup' && !adaSheetTerbuka() && tagAktif !== 'INPUT' && tagAktif !== 'SELECT') {
     prosesWarmup(angka);
   }
 });
 
-// ==========================================
-// 7. INISIALISASI SAAT HALAMAN DIBUKA
-// ==========================================
+// Inisialisasi
 muatPengaturanTersimpan();
 const riwayatAwal = ambilRiwayat();
 renderRiwayat(riwayatAwal);

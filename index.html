@@ -4,27 +4,104 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kraepelin Test — Simulasi & Evaluasi</title>
-  <link rel="stylesheet" href="css/variables.css?v=5">
-  <link rel="stylesheet" href="css/setup.css?v=5">
-  <link rel="stylesheet" href="css/test.css?v=5">
-  <link rel="stylesheet" href="css/result.css?v=5">
+  <link rel="stylesheet" href="css/variables.css?v=6">
+  <link rel="stylesheet" href="css/setup.css?v=6">
+  <link rel="stylesheet" href="css/test.css?v=6">
+  <link rel="stylesheet" href="css/result.css?v=6">
 </head>
 <body>
 
   <!-- ====================================================== -->
-  <!-- SHELL DASHBOARD 3 PANEL (BERANDA, SIMULASI, HASIL)     -->
+  <!-- APP SHELL: SIDEBAR DESKTOP + 1 LAYAR FOKUS + NAV HP    -->
   <!-- ====================================================== -->
-  <div id="dashboard-shell" class="dashboard-shell">
-    <div class="dashboard-grid">
+  <div id="dashboard-shell" class="app-shell">
+
+    <!-- SIDEBAR MINIMALIS (TAMPIL DI LAPTOP / DESKTOP) -->
+    <aside class="desktop-sidebar" aria-label="Menu Utama">
+      <div class="sidebar-brand">
+        <div class="brand-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="3" width="6" height="18" rx="2"/>
+            <rect x="14" y="7" width="6" height="14" rx="2"/>
+          </svg>
+        </div>
+        <div>
+          <strong class="sidebar-title">Kraepelin Test</strong>
+          <span class="sidebar-sub">Simulasi & Evaluasi</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-group-label">Menu Utama</span>
+        <button type="button" class="side-nav-btn is-active" data-nav="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-nav="sim">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="6 4 20 12 6 20 6 4"/>
+          </svg>
+          <span>Simulasi Tes</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-nav="warmup">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="4" width="16" height="16" rx="3"/>
+            <path d="M9 12h6M12 9v6"/>
+          </svg>
+          <span>Pemanasan</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-nav="result">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6"/>
+          </svg>
+          <span>Hasil & Evaluasi</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-group-label">Lainnya</span>
+        <button type="button" class="side-nav-btn" data-action="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <polyline points="12 7 12 12 15 15"/>
+          </svg>
+          <span>Riwayat Tes</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-action="guide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Panduan Tes</span>
+        </button>
+
+        <button type="button" class="side-nav-btn" data-action="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Pengaturan</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA (HANYA 1 HALAMAN AKTIF PER LAYAR) -->
+    <main class="main-stage">
 
       <!-- ==================================================== -->
-      <!-- PANEL KIRI: DASHBOARD / BERANDA                      -->
+      <!-- HALAMAN 1: BERANDA (RINGKAS & BERSIH)                -->
       <!-- ==================================================== -->
-      <section id="panel-home" class="panel-card panel-home is-active-mobile">
-        <!-- Header Brand & Tombol Pengaturan -->
-        <header class="panel-topbar">
+      <section id="view-home" class="view-section is-active">
+        <header class="view-header-card">
           <div class="brand-row">
-            <div class="brand-avatar" aria-hidden="true">
+            <div class="brand-avatar mobile-only-brand" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="4" y="3" width="6" height="18" rx="2"/>
                 <rect x="14" y="7" width="6" height="14" rx="2"/>
@@ -45,8 +122,8 @@
           </button>
         </header>
 
-        <div class="panel-body">
-          <!-- Card Utama Navy Blue: Simulasi Berikutnya -->
+        <!-- Grid 2 Kolom di Laptop: Simulasi Berikutnya + Statistik -->
+        <div class="home-top-grid">
           <div class="hero-navy-card">
             <div class="hero-navy-top">
               <span class="hero-kicker">Simulasi Berikutnya</span>
@@ -71,7 +148,6 @@
             </div>
           </div>
 
-          <!-- Card Statistik Soft Blue: Ringkasan Latihan -->
           <div class="stats-soft-card">
             <div class="card-section-head">
               <h2 class="card-section-title">Statistik Latihan</h2>
@@ -101,392 +177,385 @@
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Quick Access (4 Tombol Ikon Minimalis) -->
-          <div class="white-inner-card">
+        <!-- Quick Access: Pintu Masuk Menu Lain -->
+        <div class="surface-card">
+          <div class="card-section-head">
             <h2 class="card-section-title">Quick Access</h2>
-            <div class="quick-access-grid">
-              <button type="button" id="qa-start" class="qa-item">
-                <span class="qa-icon qa-icon-primary">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polygon points="6 4 20 12 6 20 6 4"/>
-                  </svg>
-                </span>
-                <span class="qa-label">Mulai Simulasi</span>
-              </button>
+            <span class="subtle-hint">Pilih menu untuk mulai</span>
+          </div>
 
-              <button type="button" id="qa-guide" class="qa-item">
-                <span class="qa-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                  </svg>
-                </span>
-                <span class="qa-label">Panduan Tes</span>
-              </button>
+          <div class="quick-access-grid">
+            <button type="button" id="qa-start" class="qa-item">
+              <span class="qa-icon qa-icon-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+              </span>
+              <span class="qa-label">Mulai Simulasi</span>
+            </button>
 
-              <button type="button" id="qa-history" class="qa-item">
-                <span class="qa-icon">
+            <button type="button" id="qa-warmup" class="qa-item">
+              <span class="qa-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="3"/>
+                  <path d="M9 12h6M12 9v6"/>
+                </svg>
+              </span>
+              <span class="qa-label">Pemanasan</span>
+            </button>
+
+            <button type="button" id="qa-guide" class="qa-item">
+              <span class="qa-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+              </span>
+              <span class="qa-label">Panduan Tes</span>
+            </button>
+
+            <button type="button" id="qa-history" class="qa-item">
+              <span class="qa-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15 15"/>
+                </svg>
+              </span>
+              <span class="qa-label">Riwayat Tes</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== -->
+      <!-- HALAMAN 2: PERSIAPAN SIMULASI TES                    -->
+      <!-- ==================================================== -->
+      <section id="view-sim" class="view-section">
+        <div class="panel-card panel-sim">
+          <div class="sim-dark-header">
+            <div class="sim-header-actions">
+              <button type="button" id="btn-sim-back" class="dark-circle-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <button type="button" id="btn-sim-settings" class="dark-circle-btn" title="Pengaturan Lanjutan" aria-label="Pengaturan Lanjutan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                  <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="sim-header-grid">
+              <div>
+                <h2 class="sim-header-title">Mulai Simulasi Kraepelin</h2>
+                <p class="sim-header-desc">Jumlahkan dua angka berdekatan dari bawah ke atas, tulis digit satuannya dengan cepat dan akurat.</p>
+              </div>
+
+              <div class="sim-summary-bar">
+                <button type="button" id="mode-summary-btn" class="sim-summary-pill">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="9"/>
-                    <polyline points="12 7 12 12 15 15"/>
+                    <path d="M12 8v4l2.5 2.5"/>
                   </svg>
-                </span>
-                <span class="qa-label">Riwayat Tes</span>
-              </button>
-
-              <button type="button" id="qa-settings" class="qa-item">
-                <span class="qa-icon">
+                  <span id="mode-summary-text">5K × 15B • 15dtk • Cek Langsung</span>
+                </button>
+                <button type="button" id="btn-sim-filter" class="sim-filter-btn" title="Atur Parameter" aria-label="Atur Parameter">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="4" y1="6" x2="20" y2="6"/>
-                    <line x1="4" y1="12" x2="20" y2="12"/>
-                    <line x1="4" y1="18" x2="20" y2="18"/>
-                    <circle cx="9" cy="6" r="2" fill="currentColor"/>
-                    <circle cx="15" cy="12" r="2" fill="currentColor"/>
-                    <circle cx="10" cy="18" r="2" fill="currentColor"/>
+                    <line x1="7" y1="12" x2="17" y2="12"/>
+                    <line x1="10" y1="18" x2="14" y2="18"/>
                   </svg>
-                </span>
-                <span class="qa-label">Pengaturan</span>
-              </button>
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Pemanasan Interaktif (Susunan Numpad Standar 3x3 + 0) -->
-          <div class="white-inner-card warmup-card">
-            <div class="card-section-head">
-              <h2 class="card-section-title">Pemanasan Cepat</h2>
-              <span id="warmup-status" class="warmup-hint">Ambil digit satuan</span>
-            </div>
+          <div class="sim-sheet-body">
+            <div class="sim-desktop-grid">
+              <!-- Kolom Kiri: Pilihan Tingkat & Aturan -->
+              <div class="sim-col-stack">
+                <div class="sim-feature-card">
+                  <div class="card-section-head">
+                    <span class="sim-card-kicker">Tingkat Latihan</span>
+                    <span id="preset-detail-label" class="soft-pill-badge">5 Kolom × 15 Baris</span>
+                  </div>
 
-            <div class="warmup-layout">
-              <div id="warmup-box" class="warmup-focus">
-                <div class="warmup-pair">
-                  <span id="warmup-top">7</span>
-                  <span id="warmup-bottom">8</span>
+                  <div class="preset-cards-grid">
+                    <button type="button" class="preset-btn active" data-name="Cepat" data-kolom="5" data-baris="15" data-waktu="15">
+                      <strong>Cepat</strong>
+                      <span>5K × 15B</span>
+                    </button>
+                    <button type="button" class="preset-btn" data-name="Menengah" data-kolom="20" data-baris="30" data-waktu="15">
+                      <strong>Menengah</strong>
+                      <span>20K × 30B</span>
+                    </button>
+                    <button type="button" class="preset-btn" data-name="Standar" data-kolom="50" data-baris="45" data-waktu="15">
+                      <strong>Standar</strong>
+                      <span>50K × 45B</span>
+                    </button>
+                  </div>
                 </div>
-                <span class="warmup-eq">=</span>
-                <div id="warmup-answer" class="warmup-answer">?</div>
+
+                <div class="rules-banner-card">
+                  <div class="rules-banner-text">
+                    <strong>Aturan Pengerjaan</strong>
+                    <p>Kerjakan dari bawah ke atas, ambil digit satuan, dan ikuti perpindahan kolom.</p>
+                  </div>
+                  <button type="button" id="btn-open-guide-inline" class="small-arrow-btn" title="Baca Panduan Lengkap" aria-label="Baca Panduan Lengkap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              <!-- Susunan numpad standar 3 kolom + tombol 0 di bawah -->
-              <div class="warmup-keys" aria-label="Numpad Pemanasan">
-                <button type="button" class="warmup-key" data-value="1">1</button>
-                <button type="button" class="warmup-key" data-value="2">2</button>
-                <button type="button" class="warmup-key" data-value="3">3</button>
-                <button type="button" class="warmup-key" data-value="4">4</button>
-                <button type="button" class="warmup-key" data-value="5">5</button>
-                <button type="button" class="warmup-key" data-value="6">6</button>
-                <button type="button" class="warmup-key" data-value="7">7</button>
-                <button type="button" class="warmup-key" data-value="8">8</button>
-                <button type="button" class="warmup-key" data-value="9">9</button>
-                <button type="button" class="warmup-key btn-zero" data-value="0">0</button>
+              <!-- Kolom Kanan: Durasi, Aturan Aktif & Tombol Mulai -->
+              <div class="sim-col-stack">
+                <div class="sim-two-col">
+                  <div class="sim-sub-card sim-sub-soft">
+                    <span class="sim-card-kicker">Durasi / Kolom</span>
+                    <div class="duration-chips">
+                      <button type="button" class="duration-chip" data-waktu="10">10d</button>
+                      <button type="button" class="duration-chip active" data-waktu="15">15d</button>
+                      <button type="button" class="duration-chip" data-waktu="30">30d</button>
+                    </div>
+                    <small class="sim-sub-note">Timer otomatis reset</small>
+                  </div>
+
+                  <div class="sim-sub-card sim-sub-navy">
+                    <span class="sim-card-kicker light">Aturan Aktif</span>
+                    <button type="button" id="quick-error-mode" class="mini-mode-toggle">
+                      <span>Kesalahan:</span>
+                      <strong id="quick-error-val">Langsung</strong>
+                    </button>
+                    <button type="button" id="quick-switch-mode" class="mini-mode-toggle">
+                      <span>Baris Penuh:</span>
+                      <strong id="quick-switch-val">Pindah</strong>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" id="btn-mulai" class="cta-navy-bar">
+                  <div class="cta-bar-text">
+                    <strong>Mulai Tes</strong>
+                    <span id="btn-mulai-sub">5 kolom • 15 detik/kolom</span>
+                  </div>
+                  <span class="cta-circle-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                  </span>
+                </button>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- Navigasi Bawah Panel Kiri (Desktop) -->
-        <nav class="panel-bottom-nav" aria-label="Navigasi Utama">
-          <button type="button" class="nav-pill-btn is-active" data-nav="home">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 10.5L12 3l9 7.5"/>
-              <path d="M5 9.5V20h14V9.5"/>
-            </svg>
-            <span>Beranda</span>
-          </button>
-          <button type="button" class="nav-pill-btn" data-nav="sim" title="Panel Simulasi">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="4" width="16" height="16" rx="3"/>
-              <path d="M9 12h6M12 9v6"/>
-            </svg>
-            <span>Simulasi</span>
-          </button>
-          <button type="button" class="nav-pill-btn" data-nav="result" title="Panel Hasil">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 20V10M12 20V4M6 20v-6"/>
-            </svg>
-            <span>Hasil</span>
-          </button>
-          <button type="button" class="nav-pill-btn" data-action="history" title="Riwayat">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="9"/>
-              <polyline points="12 7 12 12 15 15"/>
-            </svg>
-            <span>Riwayat</span>
-          </button>
-        </nav>
       </section>
 
       <!-- ==================================================== -->
-      <!-- PANEL TENGAH: PERSIAPAN & SIMULASI TES               -->
+      <!-- HALAMAN 3: PEMANASAN CEPAT (MENU TERSENDIRI)         -->
       <!-- ==================================================== -->
-      <section id="panel-sim" class="panel-card panel-sim">
-        <!-- Header Navy Gelap (Terinspirasi Panel Tengah Referensi) -->
-        <div class="sim-dark-header">
-          <div class="sim-header-actions">
-            <button type="button" id="btn-sim-back" class="dark-circle-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+      <section id="view-warmup" class="view-section">
+        <div class="warmup-page-card">
+          <div class="warmup-page-head">
+            <button type="button" id="btn-warmup-back" class="circle-icon-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="15 18 9 12 15 6"/>
               </svg>
             </button>
-            <button type="button" id="btn-sim-settings" class="dark-circle-btn" title="Pengaturan Lanjutan" aria-label="Pengaturan Lanjutan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="5" r="1.5" fill="currentColor"/>
-                <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
-                <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
-              </svg>
-            </button>
-          </div>
-
-          <h2 class="sim-header-title">Mulai Simulasi<br>Kraepelin</h2>
-          <p class="sim-header-desc">Jumlahkan dua angka berdekatan dari bawah ke atas, tulis digit satuannya dengan cepat dan akurat.</p>
-
-          <!-- Pill Ringkasan Konfigurasi + Tombol Filter Pengaturan -->
-          <div class="sim-summary-bar">
-            <button type="button" id="mode-summary-btn" class="sim-summary-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 8v4l2.5 2.5"/>
-              </svg>
-              <span id="mode-summary-text">5K × 15B • 15dtk • Cek Langsung</span>
-            </button>
-            <button type="button" id="btn-sim-filter" class="sim-filter-btn" title="Atur Parameter" aria-label="Atur Parameter">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="4" y1="6" x2="20" y2="6"/>
-                <line x1="7" y1="12" x2="17" y2="12"/>
-                <line x1="10" y1="18" x2="14" y2="18"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Body Putih Melengkung -->
-        <div class="sim-sheet-body">
-          <!-- Card Pilihan Tingkat Latihan -->
-          <div class="sim-feature-card">
-            <div class="card-section-head">
-              <span class="sim-card-kicker">Tingkat Latihan</span>
-              <span id="preset-detail-label" class="soft-pill-badge">5 Kolom × 15 Baris</span>
-            </div>
-
-            <div class="preset-cards-grid">
-              <button type="button" class="preset-btn active" data-name="Cepat" data-kolom="5" data-baris="15" data-waktu="15">
-                <strong>Cepat</strong>
-                <span>5K × 15B</span>
-              </button>
-              <button type="button" class="preset-btn" data-name="Menengah" data-kolom="20" data-baris="30" data-waktu="15">
-                <strong>Menengah</strong>
-                <span>20K × 30B</span>
-              </button>
-              <button type="button" class="preset-btn" data-name="Standar" data-kolom="50" data-baris="45" data-waktu="15">
-                <strong>Standar</strong>
-                <span>50K × 45B</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Grid 2 Kartu: Pilihan Durasi & Pilihan Mode -->
-          <div class="sim-two-col">
-            <div class="sim-sub-card sim-sub-soft">
-              <span class="sim-card-kicker">Durasi / Kolom</span>
-              <div class="duration-chips">
-                <button type="button" class="duration-chip" data-waktu="10">10d</button>
-                <button type="button" class="duration-chip active" data-waktu="15">15d</button>
-                <button type="button" class="duration-chip" data-waktu="30">30d</button>
-              </div>
-              <small id="sim-duration-caption" class="sim-sub-note">Timer otomatis reset</small>
-            </div>
-
-            <div class="sim-sub-card sim-sub-navy">
-              <span class="sim-card-kicker light">Aturan Aktif</span>
-              <button type="button" id="quick-error-mode" class="mini-mode-toggle">
-                <span>Kesalahan:</span>
-                <strong id="quick-error-val">Langsung</strong>
-              </button>
-              <button type="button" id="quick-switch-mode" class="mini-mode-toggle">
-                <span>Baris Penuh:</span>
-                <strong id="quick-switch-val">Pindah</strong>
-              </button>
-            </div>
-          </div>
-
-          <!-- Card Informasi Aturan Pengerjaan -->
-          <div class="rules-banner-card">
-            <div class="rules-banner-text">
-              <strong>Aturan Pengerjaan</strong>
-              <p>Kerjakan dari bawah ke atas, ambil digit satuan, dan ikuti perpindahan kolom.</p>
-            </div>
-            <button type="button" id="btn-open-guide-inline" class="small-arrow-btn" title="Baca Panduan Lengkap" aria-label="Baca Panduan Lengkap">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M13 6l6 6-6 6"/>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Tombol Mulai Tes -->
-          <button type="button" id="btn-mulai" class="cta-navy-bar">
-            <div class="cta-bar-text">
-              <strong>Mulai Tes</strong>
-              <span id="btn-mulai-sub">Siap dalam 3 detik</span>
-            </div>
-            <span class="cta-circle-arrow" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M5 12h14M13 6l6 6-6 6"/>
-              </svg>
-            </span>
-          </button>
-        </div>
-      </section>
-
-      <!-- ==================================================== -->
-      <!-- PANEL KANAN: HASIL DAN EVALUASI                      -->
-      <!-- ==================================================== -->
-      <section id="panel-result" class="panel-card panel-result">
-        <!-- Area Atas Soft Blue: Skor Keseluruhan & Grafik Performa -->
-        <div class="result-top-stage">
-          <div class="result-stage-bar">
-            <button type="button" id="btn-result-history" class="circle-icon-btn white-solid" title="Lihat Riwayat Tes" aria-label="Lihat Riwayat Tes">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15 15"/>
-              </svg>
-            </button>
-
-            <span id="res-grade-badge" class="grade-pill">Siap Evaluasi</span>
-
-            <button type="button" id="btn-copy-result" class="circle-icon-btn white-solid" title="Salin Ringkasan Hasil" aria-label="Salin Ringkasan Hasil">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="9" y="9" width="13" height="13" rx="2"/>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-              </svg>
-            </button>
-          </div>
-
-          <div class="result-score-showcase">
             <div>
-              <span class="showcase-label">Skor Keseluruhan</span>
-              <div class="showcase-score-row">
-                <strong id="res-overall-score" class="showcase-score">--</strong>
-                <span class="showcase-max">/ 100</span>
+              <h2 class="card-section-title">Pemanasan Cepat</h2>
+              <p id="warmup-status" class="warmup-hint">Jumlahkan lalu ambil digit satuan</p>
+            </div>
+            <span id="warmup-streak" class="soft-pill-badge">0 Benar</span>
+          </div>
+
+          <div class="warmup-layout">
+            <div id="warmup-box" class="warmup-focus">
+              <div class="warmup-pair">
+                <span id="warmup-top">7</span>
+                <span id="warmup-bottom">8</span>
               </div>
-            </div>
-            <div class="showcase-right">
-              <span id="res-benar-salah" class="showcase-chip">0 Benar • 0 Salah</span>
-              <span id="res-speed-detail" class="showcase-sub">Kecepatan: -</span>
-            </div>
-          </div>
-
-          <!-- Grafik Perkembangan Performa -->
-          <div class="perf-chart-box">
-            <div class="perf-chart-head">
-              <span>Grafik Performa per Kolom</span>
-              <small id="chart-caption">Belum ada data</small>
-            </div>
-            <div id="result-chart" class="chart-container"></div>
-          </div>
-        </div>
-
-        <!-- Area Bawah Putih Melengkung: Detail 4 Parameter & Evaluasi -->
-        <div class="result-sheet-body">
-          <div class="result-title-row">
-            <div>
-              <h2 class="result-main-title">Hasil Simulasi</h2>
-              <p id="result-mode-info" class="result-subtitle">Selesaikan 1 sesi untuk analisis lengkap</p>
-            </div>
-            <span id="res-accuracy-pill" class="accuracy-pill">0%</span>
-          </div>
-
-          <!-- Baris 4 Indikator Kraepelin (Ikon Minimalis) -->
-          <div class="kraepelin-icons-row">
-            <div class="k-metric-item">
-              <span class="k-metric-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                </svg>
-              </span>
-              <strong id="val-panker" class="k-metric-val">-</strong>
-              <span class="k-metric-name">Panker</span>
-              <small id="desc-panker" class="k-metric-desc">Kecepatan</small>
+              <span class="warmup-eq">=</span>
+              <div id="warmup-answer" class="warmup-answer">?</div>
             </div>
 
-            <div class="k-metric-item">
-              <span class="k-metric-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polyline points="9 12 11 14 15 10"/>
-                </svg>
-              </span>
-              <strong id="val-tianker" class="k-metric-val">-</strong>
-              <span class="k-metric-name">Tianker</span>
-              <small id="desc-tianker" class="k-metric-desc">Ketelitian</small>
+            <!-- Susunan numpad standar 3 kolom + 0 penuh di bawah -->
+            <div class="warmup-keys" aria-label="Numpad Pemanasan">
+              <button type="button" class="warmup-key" data-value="1">1</button>
+              <button type="button" class="warmup-key" data-value="2">2</button>
+              <button type="button" class="warmup-key" data-value="3">3</button>
+              <button type="button" class="warmup-key" data-value="4">4</button>
+              <button type="button" class="warmup-key" data-value="5">5</button>
+              <button type="button" class="warmup-key" data-value="6">6</button>
+              <button type="button" class="warmup-key" data-value="7">7</button>
+              <button type="button" class="warmup-key" data-value="8">8</button>
+              <button type="button" class="warmup-key" data-value="9">9</button>
+              <button type="button" class="warmup-key btn-zero" data-value="0">0</button>
             </div>
 
-            <div class="k-metric-item">
-              <span class="k-metric-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                </svg>
-              </span>
-              <strong id="val-janker" class="k-metric-val">-</strong>
-              <span class="k-metric-name">Janker</span>
-              <small id="desc-janker" class="k-metric-desc">Keajegan</small>
-            </div>
-
-            <div class="k-metric-item">
-              <span class="k-metric-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </span>
-              <strong id="val-hanker" class="k-metric-val">-</strong>
-              <span class="k-metric-name">Hanker</span>
-              <small id="desc-hanker" class="k-metric-desc">Ketahanan</small>
-            </div>
-          </div>
-
-          <!-- Evaluasi Hasil Simulasi -->
-          <div class="eval-block">
-            <h3 class="eval-title">Evaluasi Hasil Simulasi</h3>
-            <p id="res-evaluation-text" class="eval-paragraph">
-              Belum ada sesi simulasi yang diselesaikan. Tekan tombol Mulai Tes untuk melihat evaluasi kecepatan, ketelitian, keajegan, dan ketahanan kerja Anda.
-            </p>
-          </div>
-
-          <!-- Rincian Kesalahan -->
-          <div class="error-review-card">
-            <div class="error-review-header">
-              <span class="eval-title">Rincian Kesalahan</span>
-              <small id="error-review-subtitle" class="metric-desc">0 kesalahan</small>
-            </div>
-            <div id="error-review-list" class="error-review-list">
-              <p class="error-neutral">Daftar kesalahan per kolom akan muncul di sini setelah tes selesai.</p>
-            </div>
-          </div>
-
-          <!-- Tombol Aksi Hasil -->
-          <div class="result-actions">
-            <button type="button" id="btn-ulangi-tes" class="cta-navy-bar">
-              <div class="cta-bar-text">
-                <strong>Ulangi Tes</strong>
-                <span>Mulai sesi baru sekarang</span>
-              </div>
-              <span class="cta-circle-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                  <path d="M5 12h14M13 6l6 6-6 6"/>
-                </svg>
-              </span>
-            </button>
-
-            <button type="button" id="btn-kembali-dashboard" class="secondary-outline-btn">
-              Kembali ke Dashboard
+            <button type="button" id="btn-warmup-to-sim" class="secondary-outline-btn">
+              Sudah Siap? Lanjut ke Simulasi
             </button>
           </div>
         </div>
       </section>
 
-    </div>
+      <!-- ==================================================== -->
+      <!-- HALAMAN 4: HASIL DAN EVALUASI                        -->
+      <!-- ==================================================== -->
+      <section id="view-result" class="view-section">
+        <div class="panel-card panel-result">
+          <div class="result-desktop-grid">
 
-    <!-- Navigasi Bawah Khusus Mobile & Tablet -->
+            <!-- Kolom Kiri: Skor Keseluruhan & Grafik Performa -->
+            <div class="result-top-stage">
+              <div class="result-stage-bar">
+                <button type="button" id="btn-result-history" class="circle-icon-btn white-solid" title="Lihat Riwayat Tes" aria-label="Lihat Riwayat Tes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <polyline points="12 7 12 12 15 15"/>
+                  </svg>
+                </button>
+
+                <span id="res-grade-badge" class="grade-pill">Siap Evaluasi</span>
+
+                <button type="button" id="btn-copy-result" class="circle-icon-btn white-solid" title="Salin Ringkasan Hasil" aria-label="Salin Ringkasan Hasil">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="result-score-showcase">
+                <div>
+                  <span class="showcase-label">Skor Keseluruhan</span>
+                  <div class="showcase-score-row">
+                    <strong id="res-overall-score" class="showcase-score">--</strong>
+                    <span class="showcase-max">/ 100</span>
+                  </div>
+                </div>
+                <div class="showcase-right">
+                  <span id="res-benar-salah" class="showcase-chip">0 Benar • 0 Salah</span>
+                  <span id="res-speed-detail" class="showcase-sub">Kecepatan: -</span>
+                </div>
+              </div>
+
+              <div class="perf-chart-box">
+                <div class="perf-chart-head">
+                  <span>Grafik Performa per Kolom</span>
+                  <small id="chart-caption">Belum ada data</small>
+                </div>
+                <div id="result-chart" class="chart-container"></div>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Detail Parameter, Evaluasi & Aksi -->
+            <div class="result-sheet-body">
+              <div class="result-title-row">
+                <div>
+                  <h2 class="result-main-title">Hasil Simulasi</h2>
+                  <p id="result-mode-info" class="result-subtitle">Selesaikan 1 sesi untuk analisis lengkap</p>
+                </div>
+                <span id="res-accuracy-pill" class="accuracy-pill">0%</span>
+              </div>
+
+              <div class="kraepelin-icons-row">
+                <div class="k-metric-item">
+                  <span class="k-metric-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                  </span>
+                  <strong id="val-panker" class="k-metric-val">-</strong>
+                  <span class="k-metric-name">Panker</span>
+                  <small id="desc-panker" class="k-metric-desc">Kecepatan</small>
+                </div>
+
+                <div class="k-metric-item">
+                  <span class="k-metric-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <circle cx="12" cy="12" r="9"/>
+                      <polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                  </span>
+                  <strong id="val-tianker" class="k-metric-val">-</strong>
+                  <span class="k-metric-name">Tianker</span>
+                  <small id="desc-tianker" class="k-metric-desc">Ketelitian</small>
+                </div>
+
+                <div class="k-metric-item">
+                  <span class="k-metric-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                  </span>
+                  <strong id="val-janker" class="k-metric-val">-</strong>
+                  <span class="k-metric-name">Janker</span>
+                  <small id="desc-janker" class="k-metric-desc">Keajegan</small>
+                </div>
+
+                <div class="k-metric-item">
+                  <span class="k-metric-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                  </span>
+                  <strong id="val-hanker" class="k-metric-val">-</strong>
+                  <span class="k-metric-name">Hanker</span>
+                  <small id="desc-hanker" class="k-metric-desc">Ketahanan</small>
+                </div>
+              </div>
+
+              <div class="eval-block">
+                <h3 class="eval-title">Evaluasi Hasil Simulasi</h3>
+                <p id="res-evaluation-text" class="eval-paragraph">
+                  Belum ada sesi simulasi yang diselesaikan. Tekan tombol Mulai Tes untuk melihat evaluasi kecepatan, ketelitian, keajegan, dan ketahanan kerja Anda.
+                </p>
+              </div>
+
+              <div class="error-review-card">
+                <div class="error-review-header">
+                  <span class="eval-title">Rincian Kesalahan</span>
+                  <small id="error-review-subtitle" class="metric-desc">0 kesalahan</small>
+                </div>
+                <div id="error-review-list" class="error-review-list">
+                  <p class="error-neutral">Daftar kesalahan per kolom akan muncul di sini setelah tes selesai.</p>
+                </div>
+              </div>
+
+              <div class="result-actions">
+                <button type="button" id="btn-ulangi-tes" class="cta-navy-bar">
+                  <div class="cta-bar-text">
+                    <strong>Ulangi Tes</strong>
+                    <span>Mulai sesi baru sekarang</span>
+                  </div>
+                  <span class="cta-circle-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <button type="button" id="btn-kembali-dashboard" class="secondary-outline-btn">
+                  Kembali ke Dashboard
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NAVIGASI BAWAH (TAMPIL DI HP & LAYAR KECIL) -->
     <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
       <button type="button" class="nav-pill-btn is-active" data-nav="home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -497,23 +566,22 @@
       </button>
       <button type="button" class="nav-pill-btn" data-nav="sim">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+        <span>Simulasi</span>
+      </button>
+      <button type="button" class="nav-pill-btn" data-nav="warmup">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="4" y="4" width="16" height="16" rx="3"/>
           <path d="M9 12h6M12 9v6"/>
         </svg>
-        <span>Simulasi</span>
+        <span>Latih</span>
       </button>
       <button type="button" class="nav-pill-btn" data-nav="result">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 20V10M12 20V4M6 20v-6"/>
         </svg>
         <span>Hasil</span>
-      </button>
-      <button type="button" class="nav-pill-btn" data-action="settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-        <span>Atur</span>
       </button>
     </nav>
   </div>
@@ -535,7 +603,6 @@
         </div>
       </header>
 
-      <!-- Indikator Progres Pengerjaan -->
       <div class="test-progress-track" aria-hidden="true">
         <div id="test-progress-bar" class="test-progress-fill"></div>
       </div>
@@ -549,7 +616,6 @@
         </main>
       </div>
 
-      <!-- Custom Numpad (tampil di mobile/touch, sembunyi otomatis di desktop) -->
       <div class="numpad" id="custom-numpad">
         <button type="button" class="numpad-btn" data-value="1">1</button>
         <button type="button" class="numpad-btn" data-value="2">2</button>
@@ -678,18 +744,17 @@
     </div>
   </div>
 
-  <!-- Peta versi modul JS agar bebas cache lama di HP -->
   <script type="importmap">
   {
     "imports": {
-      "./js/state.js": "./js/state.js?v=5",
-      "./js/audio.js": "./js/audio.js?v=5",
-      "./js/storage.js": "./js/storage.js?v=5",
-      "./js/ui.js": "./js/ui.js?v=5",
-      "./js/analysis.js": "./js/analysis.js?v=5"
+      "./js/state.js": "./js/state.js?v=6",
+      "./js/audio.js": "./js/audio.js?v=6",
+      "./js/storage.js": "./js/storage.js?v=6",
+      "./js/ui.js": "./js/ui.js?v=6",
+      "./js/analysis.js": "./js/analysis.js?v=6"
     }
   }
   </script>
-  <script type="module" src="js/main.js?v=5"></script>
+  <script type="module" src="js/main.js?v=6"></script>
 </body>
 </html>

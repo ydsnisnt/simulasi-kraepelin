@@ -1,5 +1,5 @@
 /* ========================================== */
-/* PALET WARNA UTAMA (SESUAI REFERENSI)       */
+/* PALET WARNA UTAMA                          */
 /* ========================================== */
 :root {
   --navy: #142B4A;
@@ -16,11 +16,11 @@
   --warn: #C27803;
   --overlay: rgba(16, 36, 61, 0.42);
 
-  --radius-panel: 30px;
+  --radius-panel: 26px;
   --radius-card: 20px;
   --radius-control: 14px;
-  --shadow-panel: 0 18px 44px rgba(20, 43, 74, 0.08);
-  --shadow-soft: 0 8px 24px rgba(20, 43, 74, 0.05);
+  --shadow-panel: 0 14px 36px rgba(20, 43, 74, 0.07);
+  --shadow-soft: 0 6px 20px rgba(20, 43, 74, 0.05);
 }
 
 /* ========================================== */
@@ -56,26 +56,128 @@ select {
 }
 
 /* ========================================== */
-/* LAYOUT SHELL 3 PANEL RESPONSIF             */
+/* APP SHELL RESPONSIF (LAPTOP & MOBILE)      */
 /* ========================================== */
-.dashboard-shell {
+.app-shell {
   min-height: 100dvh;
-  padding: 28px 24px;
+  display: flex;
+  background-color: var(--bg-page);
+}
+
+/* Sidebar Kiri Khusus Laptop / Desktop */
+.desktop-sidebar {
+  width: 242px;
+  flex-shrink: 0;
+  background-color: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.sidebar-title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.sidebar-sub {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.sidebar-nav,
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-group-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-secondary);
+  padding: 0 12px 4px;
+}
+
+.side-nav-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 11px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.side-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.side-nav-btn:hover {
+  background-color: var(--bg-page);
+  color: var(--navy);
+}
+
+.side-nav-btn.is-active {
+  background-color: var(--navy);
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(20, 43, 74, 0.16);
+}
+
+/* Area Konten Utama (Hanya 1 View Aktif) */
+.main-stage {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
 }
 
-.dashboard-grid {
+.view-section {
+  display: none;
   width: 100%;
-  max-width: 1240px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+  max-width: 920px;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeInView 0.18s ease-out;
 }
 
-/* Kartu Panel Utama (Menyerupai 3 Frame pada Referensi) */
+.view-section.is-active {
+  display: flex;
+}
+
+@keyframes fadeInView {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .panel-card {
   background-color: var(--white);
   border-radius: var(--radius-panel);
@@ -84,12 +186,7 @@ select {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.panel-card.panel-highlight {
-  box-shadow: 0 0 0 2px var(--navy), var(--shadow-panel);
+  width: 100%;
 }
 
 /* ========================================== */
@@ -137,6 +234,7 @@ select {
   font-size: 0.74rem;
   font-weight: 600;
   box-shadow: 0 2px 8px rgba(20, 43, 74, 0.05);
+  white-space: nowrap;
 }
 
 .card-section-head {
@@ -147,12 +245,16 @@ select {
 }
 
 .card-section-title {
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
-/* Tombol Bar Navy Utama (Seperti "Book Consultation" di Referensi) */
+.subtle-hint {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
 .cta-navy-bar {
   width: 100%;
   padding: 12px 14px 12px 20px;
@@ -231,19 +333,8 @@ select {
 }
 
 /* ========================================== */
-/* NAVIGASI BAWAH (DESKTOP PANEL & MOBILE)    */
+/* NAVIGASI BAWAH MOBILE                      */
 /* ========================================== */
-.panel-bottom-nav,
-.mobile-bottom-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 12px 16px 16px;
-  background-color: var(--white);
-  border-top: 1px solid var(--border);
-}
-
 .mobile-bottom-nav {
   display: none;
 }
@@ -256,7 +347,7 @@ select {
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -276,63 +367,49 @@ select {
 .nav-pill-btn.is-active {
   background-color: var(--navy);
   color: var(--white);
-  padding: 9px 16px;
+  padding: 9px 15px;
 }
 
 .nav-pill-btn.is-active span {
   display: inline;
 }
 
-.nav-pill-btn:not(.is-active):hover {
-  background-color: var(--bg-page);
-  color: var(--navy);
+/* ========================================== */
+/* BREAKPOINT TABLET KECIL & MOBILE (< 860px) */
+/* ========================================== */
+.mobile-only-brand {
+  display: none;
 }
 
-/* ========================================== */
-/* RESPONSIVE TABLET & MOBILE                 */
-/* ========================================== */
-@media (max-width: 1120px) {
-  .dashboard-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 860px;
-  }
-
-  .panel-result {
-    grid-column: span 2;
-  }
-}
-
-@media (max-width: 767px) {
-  .dashboard-shell {
-    padding: 14px 12px 86px;
-  }
-
-  .dashboard-grid {
-    display: block;
-    max-width: 480px;
-  }
-
-  .panel-card {
+@media (max-width: 859px) {
+  .desktop-sidebar {
     display: none;
-    border-radius: 26px;
   }
 
-  .panel-card.is-active-mobile {
+  .mobile-only-brand {
     display: flex;
   }
 
-  .panel-bottom-nav {
-    display: none;
+  .main-stage {
+    padding: 14px 12px 90px;
+  }
+
+  .view-section {
+    max-width: 480px;
+    gap: 14px;
   }
 
   .mobile-bottom-nav {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     position: fixed;
     left: 50%;
     bottom: 12px;
     transform: translateX(-50%);
     width: calc(100% - 24px);
     max-width: 456px;
+    background-color: var(--white);
     border-radius: 999px;
     padding: 8px 10px;
     border: 1px solid var(--border);

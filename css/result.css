@@ -1,15 +1,22 @@
 /* ========================================== */
-/* PANEL KANAN: HASIL DAN EVALUASI            */
+/* HALAMAN 4: HASIL DAN EVALUASI              */
 /* ========================================== */
 .panel-result {
   background-color: var(--soft-blue);
 }
 
+.result-desktop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: stretch;
+}
+
 .result-top-stage {
-  padding: 18px 20px 20px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .result-stage-bar {
@@ -38,7 +45,7 @@
 
 .showcase-label {
   display: block;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-primary);
   opacity: 0.75;
@@ -51,14 +58,14 @@
 }
 
 .showcase-score {
-  font-size: 2.3rem;
+  font-size: 2.6rem;
   line-height: 1;
   font-weight: 800;
   color: var(--navy);
 }
 
 .showcase-max {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -71,36 +78,36 @@
 }
 
 .showcase-chip {
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.88);
   color: var(--navy);
-  padding: 5px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .showcase-sub {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-primary);
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
 /* Grafik Perkembangan Performa */
 .perf-chart-box {
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.84);
   border-radius: 18px;
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .perf-chart-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--navy);
 }
@@ -111,7 +118,7 @@
 }
 
 .chart-container {
-  height: 92px;
+  height: 130px;
   display: flex;
   align-items: flex-end;
   gap: 6px;
@@ -126,8 +133,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-secondary);
+  text-align: center;
 }
 
 .chart-bar-wrap {
@@ -142,7 +150,7 @@
 
 .chart-bar {
   width: 100%;
-  max-width: 24px;
+  max-width: 26px;
   background-color: var(--navy);
   border-radius: 6px 6px 2px 2px;
   min-height: 5px;
@@ -155,12 +163,11 @@
   color: var(--text-secondary);
 }
 
-/* Body Putih Melengkung Panel Kanan */
+/* Panel Putih Kanan (Detail, Evaluasi & Tombol) */
 .result-sheet-body {
-  flex: 1;
   background-color: var(--white);
-  border-radius: 26px 26px 0 0;
-  padding: 20px;
+  border-radius: 26px 0 0 26px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -195,7 +202,6 @@
   flex-shrink: 0;
 }
 
-/* 4 Indikator Ikon Minimalis */
 .kraepelin-icons-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -231,23 +237,22 @@
 }
 
 .k-metric-val {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 800;
   color: var(--navy);
 }
 
 .k-metric-name {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .k-metric-desc {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   color: var(--text-secondary);
 }
 
-/* Evaluasi & Rincian Kesalahan */
 .eval-block {
   display: flex;
   flex-direction: column;
@@ -261,7 +266,7 @@
 }
 
 .eval-paragraph {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
@@ -292,7 +297,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-height: 145px;
+  max-height: 130px;
   overflow-y: auto;
 }
 
@@ -351,4 +356,23 @@
   flex-direction: column;
   gap: 8px;
   margin-top: auto;
+}
+
+@media (max-width: 859px) {
+  .result-desktop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .result-top-stage {
+    padding: 18px 18px 20px;
+  }
+
+  .chart-container {
+    height: 96px;
+  }
+
+  .result-sheet-body {
+    border-radius: 26px 26px 0 0;
+    padding: 20px 18px;
+  }
 }

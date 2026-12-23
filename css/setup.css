@@ -1,8 +1,12 @@
 /* ========================================== */
-/* PANEL KIRI: DASHBOARD / BERANDA            */
+/* HALAMAN 1: BERANDA (RINGKAS & PROPORSIONAL)*/
 /* ========================================== */
-.panel-topbar {
-  padding: 20px 20px 14px;
+.view-header-card {
+  background-color: var(--white);
+  border-radius: var(--radius-card);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(20, 43, 74, 0.04);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -17,8 +21,8 @@
 }
 
 .brand-avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 14px;
   background-color: var(--navy);
   color: var(--white);
@@ -29,13 +33,13 @@
 }
 
 .brand-avatar svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .brand-subtitle {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -53,7 +57,7 @@
 }
 
 .user-name {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--text-primary);
   white-space: nowrap;
@@ -61,23 +65,25 @@
   text-overflow: ellipsis;
 }
 
-.panel-body {
-  padding: 0 20px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+/* Grid 2 Kolom Seimbang di Layar Laptop */
+.home-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  align-items: stretch;
 }
 
 /* Card Utama Navy Blue (Simulasi Berikutnya) */
 .hero-navy-card {
   background-color: var(--navy);
   color: var(--white);
-  border-radius: var(--radius-card);
-  padding: 18px;
+  border-radius: var(--radius-panel);
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  box-shadow: 0 12px 26px rgba(20, 43, 74, 0.18);
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 14px 30px rgba(20, 43, 74, 0.18);
 }
 
 .hero-navy-top {
@@ -88,15 +94,15 @@
 }
 
 .hero-kicker {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
   font-weight: 500;
 }
 
 .hero-badge {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   background-color: rgba(255, 255, 255, 0.14);
   color: var(--white);
@@ -116,33 +122,33 @@
 }
 
 .hero-big-num {
-  font-size: 2rem;
+  font-size: 2.4rem;
   line-height: 1;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
 
 .hero-big-unit {
-  font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.82);
   font-weight: 600;
 }
 
 .hero-meta {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-top: 6px;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 8px;
 }
 
 .hero-submeta {
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: rgba(255, 255, 255, 0.68);
   margin-top: 2px;
 }
 
 .hero-arrow-btn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: none;
   background-color: var(--white);
@@ -164,18 +170,19 @@
 }
 
 .hero-arrow-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Card Statistik Soft Blue */
 .stats-soft-card {
   background-color: var(--soft-blue);
-  border-radius: var(--radius-card);
-  padding: 16px;
+  border-radius: var(--radius-panel);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: space-between;
+  gap: 14px;
 }
 
 .stats-grid-4 {
@@ -185,57 +192,70 @@
 }
 
 .stat-mini-item {
-  background-color: rgba(255, 255, 255, 0.76);
-  border-radius: 14px;
-  padding: 11px 12px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
 .stat-mini-label {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--text-secondary);
   font-weight: 600;
 }
 
 .stat-mini-val {
-  font-size: 1.2rem;
+  font-size: 1.32rem;
   font-weight: 800;
   color: var(--navy);
   line-height: 1.15;
 }
 
 .stat-mini-unit {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
 }
 
-/* Card Putih Bertingkat (Quick Access & Pemanasan) */
-.white-inner-card {
-  background-color: var(--bg-page);
-  border-radius: var(--radius-card);
-  padding: 15px;
+/* Card Quick Access */
+.surface-card {
+  background-color: var(--white);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(20, 43, 74, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .quick-access-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: 12px;
 }
 
 .qa-item {
-  border: none;
-  background: transparent;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  border-radius: 18px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   cursor: pointer;
-  padding: 4px 2px;
+  padding: 14px 10px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.qa-item:hover {
+  border-color: var(--soft-blue);
+  background-color: var(--soft-blue-light);
+}
+
+.qa-item:active {
+  transform: scale(0.97);
 }
 
 .qa-icon {
@@ -248,12 +268,12 @@
   align-items: center;
   justify-content: center;
   box-shadow: var(--shadow-soft);
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .qa-icon-primary {
-  background-color: var(--soft-blue);
-  color: var(--navy);
+  background-color: var(--navy);
+  color: var(--white);
 }
 
 .qa-item:hover .qa-icon {
@@ -261,153 +281,44 @@
   color: var(--white);
 }
 
-.qa-item:active .qa-icon {
-  transform: scale(0.95);
-}
-
 .qa-icon svg {
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
 }
 
 .qa-label {
-  font-size: 0.71rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
   text-align: center;
-  line-height: 1.2;
 }
 
 /* ========================================== */
-/* WIDGET PEMANASAN (NUMPAD STANDAR 3x3 + 0)  */
-/* ========================================== */
-.warmup-hint {
-  font-size: 0.73rem;
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-.warmup-hint.ok {
-  color: var(--navy);
-}
-
-.warmup-hint.err {
-  color: var(--danger);
-}
-
-.warmup-layout {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.warmup-focus {
-  background-color: var(--white);
-  border: 1.5px solid var(--soft-blue);
-  border-radius: 16px;
-  padding: 10px 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-}
-
-.warmup-focus.correct {
-  border-color: var(--navy);
-  background-color: var(--soft-blue-light);
-  transform: scale(1.015);
-}
-
-.warmup-focus.wrong {
-  border-color: var(--danger);
-  background-color: var(--danger-soft);
-}
-
-.warmup-pair {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  color: var(--navy);
-}
-
-.warmup-eq {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.warmup-answer {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background-color: var(--soft-blue-light);
-  border: 1.5px dashed var(--navy);
-  color: var(--navy);
-  font-size: 1.35rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Susunan numpad standar: 3 kolom x 3 baris + tombol 0 penuh di bawah */
-.warmup-keys {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-
-.warmup-key {
-  height: 38px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background-color: var(--white);
-  color: var(--text-primary);
-  font-size: 0.96rem;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.12s ease, color 0.12s ease;
-}
-
-.warmup-key:hover {
-  border-color: var(--navy);
-}
-
-.warmup-key:active {
-  background-color: var(--navy);
-  color: var(--white);
-}
-
-.warmup-key.btn-zero {
-  grid-column: span 3;
-}
-
-/* ========================================== */
-/* PANEL TENGAH: PERSIAPAN SIMULASI           */
+/* HALAMAN 2: PERSIAPAN SIMULASI              */
 /* ========================================== */
 .panel-sim {
   background-color: var(--navy-dark);
 }
 
 .sim-dark-header {
-  padding: 20px 20px 22px;
+  padding: 22px 26px 24px;
   color: var(--white);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .sim-header-actions {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.sim-header-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: end;
 }
 
 .dark-circle-btn {
@@ -434,14 +345,15 @@
 }
 
 .sim-header-title {
-  font-size: 1.42rem;
+  font-size: 1.5rem;
   line-height: 1.2;
   font-weight: 700;
+  margin-bottom: 6px;
 }
 
 .sim-header-desc {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.76);
   line-height: 1.45;
 }
 
@@ -449,7 +361,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 4px;
 }
 
 .sim-summary-pill {
@@ -464,7 +375,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   text-align: left;
@@ -495,7 +406,6 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease;
 }
 
 .sim-filter-btn:hover {
@@ -507,12 +417,20 @@
   height: 18px;
 }
 
-/* Body Putih Melengkung Panel Tengah */
 .sim-sheet-body {
-  flex: 1;
   background-color: var(--white);
   border-radius: 26px 26px 0 0;
-  padding: 20px;
+  padding: 24px 26px;
+}
+
+.sim-desktop-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.sim-col-stack {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -521,14 +439,14 @@
 .sim-feature-card {
   background-color: var(--bg-page);
   border-radius: var(--radius-card);
-  padding: 15px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .sim-card-kicker {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -544,7 +462,7 @@
 }
 
 .preset-btn {
-  padding: 12px 8px;
+  padding: 13px 8px;
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background-color: var(--white);
@@ -558,7 +476,7 @@
 }
 
 .preset-btn strong {
-  font-size: 0.85rem;
+  font-size: 0.86rem;
 }
 
 .preset-btn span {
@@ -585,7 +503,7 @@
 
 .sim-sub-card {
   border-radius: var(--radius-card);
-  padding: 14px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -603,16 +521,16 @@
 .duration-chips {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
+  gap: 6px;
 }
 
 .duration-chip {
-  height: 34px;
+  height: 36px;
   border-radius: 10px;
   border: none;
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.8);
   color: var(--navy);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -631,7 +549,7 @@
 
 .mini-mode-toggle {
   width: 100%;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   background-color: rgba(255, 255, 255, 0.1);
@@ -639,9 +557,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   cursor: pointer;
-  transition: background-color 0.15s ease;
 }
 
 .mini-mode-toggle:hover {
@@ -652,11 +569,10 @@
   color: rgba(255, 255, 255, 0.76);
 }
 
-/* Card Aturan Pengerjaan (Seperti Banner Bawah Panel Tengah Referensi) */
 .rules-banner-card {
   background-color: var(--bg-page);
   border-radius: var(--radius-card);
-  padding: 14px 16px;
+  padding: 15px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -671,7 +587,7 @@
 }
 
 .rules-banner-text p {
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   line-height: 1.4;
 }
@@ -688,7 +604,6 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .small-arrow-btn:hover {
@@ -700,6 +615,143 @@
 .small-arrow-btn svg {
   width: 16px;
   height: 16px;
+}
+
+/* ========================================== */
+/* HALAMAN 3: PEMANASAN (NUMPAD 3x3 + 0)      */
+/* ========================================== */
+.warmup-page-card {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  box-shadow: var(--shadow-panel);
+  border: 1px solid rgba(20, 43, 74, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.warmup-page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.warmup-page-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.warmup-hint {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.warmup-hint.ok {
+  color: var(--navy);
+}
+
+.warmup-hint.err {
+  color: var(--danger);
+}
+
+.warmup-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.warmup-focus {
+  background-color: var(--soft-blue-light);
+  border: 2px solid var(--soft-blue);
+  border-radius: 18px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.warmup-focus.correct {
+  border-color: var(--navy);
+  transform: scale(1.015);
+}
+
+.warmup-focus.wrong {
+  border-color: var(--danger);
+  background-color: var(--danger-soft);
+}
+
+.warmup-pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.warmup-eq {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.warmup-answer {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--white);
+  border: 1.5px dashed var(--navy);
+  color: var(--navy);
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Susunan numpad standar: 3 kolom + 0 penuh di bawah */
+.warmup-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.warmup-key {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.warmup-key:hover {
+  border-color: var(--navy);
+}
+
+.warmup-key:active {
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.warmup-key.btn-zero {
+  grid-column: span 3;
 }
 
 /* ========================================== */
@@ -862,7 +914,6 @@
   cursor: pointer;
 }
 
-/* Daftar Riwayat & Panduan */
 .history-list {
   display: flex;
   flex-direction: column;
@@ -934,4 +985,37 @@
   padding: 1px 6px;
   border-radius: 6px;
   font-weight: 700;
+}
+
+/* ========================================== */
+/* PENYESUAIAN LAYAR KECIL / MOBILE           */
+/* ========================================== */
+@media (max-width: 859px) {
+  .home-top-grid,
+  .sim-header-grid,
+  .sim-desktop-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-dark-header {
+    padding: 18px 18px 20px;
+  }
+
+  .sim-sheet-body {
+    padding: 18px;
+  }
+
+  .quick-access-grid {
+    gap: 8px;
+  }
+
+  .qa-item {
+    padding: 10px 4px;
+    background-color: transparent;
+    border-color: transparent;
+  }
+
+  .qa-label {
+    font-size: 0.72rem;
+  }
 }
