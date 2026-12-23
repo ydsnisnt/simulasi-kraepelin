@@ -29,18 +29,17 @@ function mainkanNada(tipe, frekuensi, durasi, volume) {
 }
 
 export function bunyiSalah() {
-  mainkanNada('sawtooth', 160, 0.15, 0.12);
+  mainkanNada('sawtooth', 160, 0.15, 0.11);
 }
 
 export function bunyiPindahKolom() {
-  mainkanNada('sine', 660, 0.2, 0.15);
+  mainkanNada('sine', 660, 0.18, 0.14);
 }
 
 export function bunyiTikPeringatan() {
   mainkanNada('sine', 440, 0.07, 0.08);
 }
 
-// Efek getar halus khusus perangkat yang mendukung (Android)
 export function getarSalah() {
   if (state.config.haptic && navigator.vibrate) {
     navigator.vibrate(35);

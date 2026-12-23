@@ -1,43 +1,30 @@
 /* ========================================== */
-/* PALET WARNA TERANG (DEFAULT)               */
+/* PALET WARNA UTAMA (SESUAI REFERENSI)       */
 /* ========================================== */
 :root {
-  --bg-outer: #e2e8f0;
-  --bg-app: #f8fafc;
-  --bg-card: #ffffff;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --accent: #0f766e;
-  --accent-soft: rgba(15, 118, 110, 0.1);
-  --accent-hover: #115e59;
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.12);
-  --warn: #b45309;
-  --border: #cbd5e1;
-  --overlay: rgba(15, 23, 42, 0.45);
+  --navy: #142B4A;
+  --navy-dark: #10243D;
+  --soft-blue: #DCE8F5;
+  --soft-blue-light: #EEF4FB;
+  --bg-page: #F3F5F8;
+  --white: #FFFFFF;
+  --text-primary: #253449;
+  --text-secondary: #8994A3;
+  --border: #E5EBF2;
+  --danger: #D94141;
+  --danger-soft: rgba(217, 65, 65, 0.12);
+  --warn: #C27803;
+  --overlay: rgba(16, 36, 61, 0.42);
+
+  --radius-panel: 30px;
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --shadow-panel: 0 18px 44px rgba(20, 43, 74, 0.08);
+  --shadow-soft: 0 8px 24px rgba(20, 43, 74, 0.05);
 }
 
 /* ========================================== */
-/* PALET WARNA GELAP (DARK MODE)              */
-/* ========================================== */
-[data-theme="dark"] {
-  --bg-outer: #020617;
-  --bg-app: #0f172a;
-  --bg-card: #1e293b;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --accent: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --accent-hover: #0d9488;
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.16);
-  --warn: #d97706;
-  --border: #334155;
-  --overlay: rgba(2, 6, 23, 0.7);
-}
-
-/* ========================================== */
-/* RESET & WADAH UTAMA                        */
+/* RESET & TIPOGRAFI DASAR                    */
 /* ========================================== */
 * {
   margin: 0;
@@ -45,70 +32,311 @@
   box-sizing: border-box;
 }
 
+html,
 body {
-  font-family: system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-outer);
-  color: var(--text-main);
-  display: flex;
-  justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 100%;
 }
 
-.app-container {
-  width: 100%;
-  max-width: 480px;
-  height: 100dvh;
-  background-color: var(--bg-app);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
 }
 
 .hidden {
   display: none !important;
 }
 
-.screen {
-  flex: 1;
+/* ========================================== */
+/* LAYOUT SHELL 3 PANEL RESPONSIF             */
+/* ========================================== */
+.dashboard-shell {
+  min-height: 100dvh;
+  padding: 28px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.dashboard-grid {
+  width: 100%;
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* Kartu Panel Utama (Menyerupai 3 Frame pada Referensi) */
+.panel-card {
+  background-color: var(--white);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  border: 1px solid rgba(20, 43, 74, 0.05);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-width: 0;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.header-brand,
-.result-header {
-  text-align: center;
+.panel-card.panel-highlight {
+  box-shadow: 0 0 0 2px var(--navy), var(--shadow-panel);
 }
 
-.title {
-  font-size: 1.5rem;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.subtitle {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.primary-btn {
-  padding: 14px;
-  font-size: 1rem;
-  font-weight: 700;
-  background-color: var(--accent);
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
+/* ========================================== */
+/* KOMPONEN REUSABLE                          */
+/* ========================================== */
+.circle-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.primary-btn:hover {
-  background-color: var(--accent-hover);
+.circle-icon-btn:hover {
+  background-color: var(--soft-blue);
+  border-color: var(--soft-blue);
+  color: var(--navy);
 }
 
-.primary-btn:active {
-  transform: scale(0.98);
+.circle-icon-btn.white-solid {
+  background-color: var(--white);
+  border-color: transparent;
+  box-shadow: var(--shadow-soft);
+}
+
+.circle-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.soft-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(20, 43, 74, 0.05);
+}
+
+.card-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-section-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Tombol Bar Navy Utama (Seperti "Book Consultation" di Referensi) */
+.cta-navy-bar {
+  width: 100%;
+  padding: 12px 14px 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--navy);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 10px 22px rgba(20, 43, 74, 0.18);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.cta-navy-bar:hover {
+  background-color: var(--navy-dark);
+}
+
+.cta-navy-bar:active {
+  transform: scale(0.985);
+}
+
+.cta-bar-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cta-bar-text strong {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.cta-bar-text span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.cta-circle-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--white);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cta-circle-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.secondary-outline-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.secondary-outline-btn:hover {
+  background-color: var(--soft-blue-light);
+  border-color: var(--soft-blue);
+  color: var(--navy);
+}
+
+/* ========================================== */
+/* NAVIGASI BAWAH (DESKTOP PANEL & MOBILE)    */
+/* ========================================== */
+.panel-bottom-nav,
+.mobile-bottom-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 16px 16px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border);
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+.nav-pill-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 9px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.nav-pill-btn span {
+  display: none;
+}
+
+.nav-pill-btn.is-active {
+  background-color: var(--navy);
+  color: var(--white);
+  padding: 9px 16px;
+}
+
+.nav-pill-btn.is-active span {
+  display: inline;
+}
+
+.nav-pill-btn:not(.is-active):hover {
+  background-color: var(--bg-page);
+  color: var(--navy);
+}
+
+/* ========================================== */
+/* RESPONSIVE TABLET & MOBILE                 */
+/* ========================================== */
+@media (max-width: 1120px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 860px;
+  }
+
+  .panel-result {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-shell {
+    padding: 14px 12px 86px;
+  }
+
+  .dashboard-grid {
+    display: block;
+    max-width: 480px;
+  }
+
+  .panel-card {
+    display: none;
+    border-radius: 26px;
+  }
+
+  .panel-card.is-active-mobile {
+    display: flex;
+  }
+
+  .panel-bottom-nav {
+    display: none;
+  }
+
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 456px;
+    border-radius: 999px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(20, 43, 74, 0.14);
+    z-index: 40;
+  }
 }

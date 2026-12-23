@@ -1,12 +1,49 @@
 /* ========================================== */
-/* INFO BAR & TOMBOL KONTROL                  */
+/* ANTARMUKA KHUSUS PENGERJAAN TES            */
 /* ========================================== */
+.test-screen {
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.test-shell {
+  width: 100%;
+  max-width: 480px;
+  height: min(820px, calc(100dvh - 40px));
+  background-color: var(--white);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  border: 1px solid rgba(20, 43, 74, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .test-screen {
+    padding: 0;
+  }
+
+  .test-shell {
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+}
+
+/* Info Bar Atas */
 .info-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 14px;
-  background-color: var(--bg-card);
+  padding: 12px 16px;
+  background-color: var(--white);
   border-bottom: 1px solid var(--border);
   gap: 8px;
   flex-shrink: 0;
@@ -20,18 +57,19 @@
 }
 
 .info-pill {
-  font-size: 0.86rem;
-  color: var(--text-muted);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .info-pill strong {
-  color: var(--text-main);
+  color: var(--text-primary);
   margin-left: 3px;
 }
 
 .timer-pill strong {
-  color: var(--accent);
+  color: var(--navy);
+  font-size: 0.96rem;
   transition: color 0.15s ease;
 }
 
@@ -42,33 +80,49 @@
 
 @keyframes pulse-warn {
   from { opacity: 1; }
-  to { opacity: 0.45; }
+  to { opacity: 0.4; }
 }
 
 .icon-btn {
-  padding: 6px 10px;
+  padding: 6px 11px;
   font-size: 0.76rem;
   font-weight: 600;
-  background-color: var(--bg-app);
-  color: var(--text-main);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .icon-btn.danger-btn {
   color: var(--danger);
-  border-color: rgba(220, 38, 38, 0.35);
+  border-color: rgba(217, 65, 65, 0.3);
+  background-color: rgba(217, 65, 65, 0.06);
 }
 
 .icon-btn.muted {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-decoration: line-through;
 }
 
+/* Progres Bar Pengerjaan */
+.test-progress-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--soft-blue-light);
+  flex-shrink: 0;
+}
+
+.test-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--navy);
+  transition: width 0.25s ease;
+}
+
 /* ========================================== */
-/* PANGGUNG TES, STATUS & FOKUS TENGAH        */
+/* PANGGUNG ANGKA & FOKUS TENGAH              */
 /* ========================================== */
 .test-stage {
   flex: 1;
@@ -79,22 +133,21 @@
   min-height: 0;
 }
 
-/* Badge persiapan & status tunggu ditaruh di atas area tanpa kena mask pudar */
 .status-badge {
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--navy);
+  color: var(--white);
   padding: 6px 16px;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   z-index: 20;
   pointer-events: none;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 6px 16px rgba(20, 43, 74, 0.16);
 }
 
 .status-badge.waiting-badge {
@@ -106,11 +159,11 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 114px;
+  width: 118px;
   height: 120px;
-  border: 2px solid var(--accent);
-  border-radius: 14px;
-  background-color: var(--accent-soft);
+  border: 2px solid var(--navy);
+  border-radius: 16px;
+  background-color: rgba(220, 232, 245, 0.35);
   pointer-events: none;
   z-index: 10;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -144,7 +197,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  opacity: 0.22;
+  opacity: 0.2;
   transition: transform 0.12s ease-out, opacity 0.25s ease;
 }
 
@@ -159,7 +212,9 @@
   align-items: center;
   justify-content: center;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
   position: relative;
 }
 
@@ -169,8 +224,8 @@
   top: 0;
   transform: translateY(-50%);
   font-size: 1rem;
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 800;
+  color: var(--navy);
 }
 
 .answer-badge.wrong {
@@ -178,14 +233,14 @@
 }
 
 /* ========================================== */
-/* CUSTOM NUMPAD                              */
+/* CUSTOM NUMPAD (3 KOLOM + 0 PENUH)          */
 /* ========================================== */
 .numpad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   padding: 12px;
-  background-color: var(--bg-outer); /* <-- UBAH dari #e2e8f0 menjadi ini */
+  background-color: var(--bg-page);
   border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
@@ -194,19 +249,20 @@
   height: 54px;
   font-size: 1.4rem;
   font-weight: 700;
-  background-color: var(--bg-card);
-  color: var(--text-main);
+  background-color: var(--white);
+  color: var(--navy);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 14px;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 2px 6px rgba(20, 43, 74, 0.04);
 }
 
 .numpad-btn:active {
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--navy);
+  color: var(--white);
   transform: scale(0.96);
 }
 
@@ -214,6 +270,7 @@
   grid-column: span 3;
 }
 
+/* Sembunyikan Numpad otomatis di PC/Laptop (keyboard fisik) */
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) {
   .numpad {
     display: none;

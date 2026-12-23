@@ -1,6 +1,29 @@
 import { state } from './state.js';
-import { simpanRiwayat, ambilRiwayat } from './storage.js';
-import { renderRiwayat, renderRincianKesalahan } from './ui.js';
+import { simpanRiwayat, simpanHasilTerakhir, ambilRiwayat, ambilStreak } from './storage.js';
+import { renderRiwayat, renderStatistikDashboard, renderHasilAnalisis } from './ui.js';
+
+function buatTeksEvaluasi({ akurasi, kategoriJanker, statusHanker, kecepatanPerMenit, totalTerjawab }) {
+  if (totalTerjawab === 0) {
+    return 'Belum ada jawaban yang tercatat pada sesi ini. Coba ulangi tes dengan fokus penuh pada kotak angka tengah.';
+  }
+
+  const catatanAkurasi =
+    akurasi >= 95 ? 'Ketelitian sangat tinggi' :
+    akurasi >= 85 ? 'Ketelitian sudah baik' :
+    'Ketelitian masih perlu ditingkatkan agar tidak terburu-buru';
+
+  const catatanStabil =
+    kategoriJanker === 'Stabil' ? 'ritme kerja terjaga stabil antar kolom' :
+    kategoriJanker === 'Cukup Stabil' ? 'ritme kerja cukup stabil dengan sedikit variasi' :
+    'ritme antar kolom masih fluktuatif';
+
+  const catatanTahan =
+    statusHanker === 'Meningkat' ? 'dan daya tahan meningkat menjelang akhir tes.' :
+    statusHanker === 'Stabil' ? 'serta daya tahan konsisten dari awal hingga akhir.' :
+    'namun kecepatan sedikit menurun di paruh akhir sehingga perlu menjaga stamina fokus.';
+
+  return `${catatanAkurasi} (${akurasi}%) dengan kecepatan rata-rata ${kecepatanPerMenit} soal/menit. Secara keseluruhan, ${catatanStabil}, ${catatanTahan}`;
+}
 
 export function hitungDanTampilkanAnalisis() {
   const jumlahKolom = state.riwayatKolom.length;
@@ -10,8 +33,12 @@ export function hitungDanTampilkanAnalisis() {
   const totalBenar = state.riwayatKolom.reduce((acc, k) => acc + k.benar, 0);
   const totalSalah = state.riwayatKolom.reduce((acc, k) => acc + k.salah, 0);
 
-  // 1. Panker (Kecepatan)
-  const panker = (totalTerjawab / jumlahKolom).toFixed(1);
+  // 1. Panker (Kecepatan rata-rata per kolom)
+  const panker = (totalTerjawab / Math.max(1, jumlahKolom)).toFixed(1);
+
+  // Kecepatan aktual dalam soal/menit
+  const durasiAktualDetik = Math.max(1, Math.round((Date.now() - state.waktuMulaiMs) / 1000));
+  const kecepatanPerMenit = Math.round((totalTerjawab / durasiAktualDetik) * 60);
 
   // 2. Tianker (Ketelitian)
   const akurasi = totalTerjawab > 0 ? Math.round((totalBenar / totalTerjawab) * 100) : 0;
@@ -29,72 +56,79 @@ export function hitungDanTampilkanAnalisis() {
   const paruhAwal = daftarTerjawab.slice(0, titikTengah);
   const paruhAkhir = daftarTerjawab.slice(titikTengah);
 
-  const rataAwal = paruhAwal.reduce((a, b) => a + b, 0) / (paruhAwal.length || 1);
-  const rataAkhir = paruhAkhir.reduce((a, b) => a + b, 0) / (paruhAkhir.length || 1);
-  const selisihTren = rataAkhir - rataAwal;
+  const rataAwal = (paruhAwal.reduce((a, b) => a + b, 0) / (paruhAwal.length || 1)).toFixed(1);
+  const rataAkhir = (paruhAkhir.reduce((a, b) => a + b, 0) / (paruhAkhir.length || 1)).toFixed(1);
+  const selisihTren = parseFloat(rataAkhir) - parseFloat(rataAwal);
 
   let statusHanker = 'Stabil';
   if (selisihTren > 0.5) statusHanker = 'Meningkat';
   else if (selisihTren < -0.5) statusHanker = 'Menurun';
 
+  // Skor Keseluruhan (0 - 100)
+  const maksSoalPerKolom = Math.max(1, state.config.jumlahAngka - 1);
+  const rasioKecepatan = Math.min(1, totalTerjawab / (jumlahKolom * maksSoalPerKolom));
+  const skorKecepatan = rasioKecepatan * 50;
+  const skorAkurasi = (akurasi / 100) * 35;
+  const skorStabilitas = totalTerjawab > 0 ? Math.max(0, 15 - janker * 2) : 0;
+  const skorKeseluruhan = totalTerjawab > 0 ? Math.min(100, Math.round(skorKecepatan + skorAkurasi + skorStabilitas)) : 0;
+
+  let predikat = 'Perlu Latihan';
+  if (skorKeseluruhan >= 85) predikat = 'Sangat Baik';
+  else if (skorKeseluruhan >= 70) predikat = 'Baik';
+  else if (skorKeseluruhan >= 50) predikat = 'Cukup';
+
+  const tanggal = new Date().toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+  const mode = `${state.config.jumlahKolom}K × ${state.config.jumlahAngka}B`;
   const labelModeSalah = state.config.modeKesalahan === 'langsung' ? 'Cek Langsung' : 'Cek Akhir';
-  const labelPindah = state.config.pindahOtomatis === 'langsung' ? 'Pindah Langsung' : 'Tunggu Waktu';
 
-  document.getElementById('result-mode-info').textContent = `${labelModeSalah} • ${labelPindah}`;
-
-  // Isi kartu 4 parameter
-  document.getElementById('val-panker').textContent = panker;
-  document.getElementById('desc-panker').textContent = `Total ${totalTerjawab} terjawab`;
-
-  document.getElementById('val-tianker').textContent = `${akurasi}%`;
-  document.getElementById('desc-tianker').textContent = `${totalSalah} kesalahan`;
-
-  document.getElementById('val-janker').textContent = janker;
-  document.getElementById('desc-janker').textContent = `${kategoriJanker} (Min ${minJawab}, Max ${maxJawab})`;
-
-  document.getElementById('val-hanker').textContent = statusHanker;
-  document.getElementById('desc-hanker').textContent = `Awal ${rataAwal.toFixed(1)} → Akhir ${rataAkhir.toFixed(1)}`;
-
-  // Simpan riwayat ke localStorage
-  simpanRiwayat({
-    tanggal: new Date().toLocaleDateString('id-ID', {
-      day: 'numeric',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
+  const hasilLengkap = {
+    tanggal,
+    mode,
+    labelModeSalah,
+    skorKeseluruhan,
+    predikat,
+    totalTerjawab,
+    totalBenar,
+    totalSalah,
+    panker,
+    akurasi,
+    janker,
+    kategoriJanker,
+    statusHanker,
+    rataAwal,
+    rataAkhir,
+    kecepatanPerMenit,
+    maksSoalPerKolom,
+    daftarTerjawab,
+    riwayatKolom: state.riwayatKolom,
+    evaluasiTeks: buatTeksEvaluasi({
+      akurasi,
+      kategoriJanker,
+      statusHanker,
+      kecepatanPerMenit,
+      totalTerjawab,
     }),
-    mode: `${state.config.jumlahKolom}K × ${state.config.jumlahAngka}B`,
+  };
+
+  simpanHasilTerakhir(hasilLengkap);
+  simpanRiwayat({
+    tanggal,
+    mode,
     modeSalah: labelModeSalah,
+    skorKeseluruhan,
     panker,
     akurasi,
     hanker: statusHanker,
+    kecepatanPerMenit,
   });
-  renderRiwayat(ambilRiwayat());
 
-  // Render rincian semua kesalahan di layar hasil
-  renderRincianKesalahan(state.riwayatKolom);
-
-  // Gambar grafik batang
-  const chartContainer = document.getElementById('result-chart');
-  chartContainer.innerHTML = '';
-  const maksSoalPerKolom = Math.max(1, state.config.jumlahAngka - 1);
-
-  daftarTerjawab.forEach((jumlah, idx) => {
-    const persentaseTinggi = Math.round((jumlah / maksSoalPerKolom) * 100);
-    const wrap = document.createElement('div');
-    wrap.className = 'chart-bar-wrap';
-
-    const bar = document.createElement('div');
-    bar.className = 'chart-bar';
-    bar.style.height = `${persentaseTinggi}%`;
-    bar.title = `Kolom ${idx + 1}: ${jumlah} terjawab`;
-
-    const label = document.createElement('span');
-    label.className = 'chart-bar-label';
-    label.textContent = idx + 1;
-
-    wrap.appendChild(bar);
-    wrap.appendChild(label);
-    chartContainer.appendChild(wrap);
-  });
+  const riwayatTerbaru = ambilRiwayat();
+  renderHasilAnalisis(hasilLengkap);
+  renderRiwayat(riwayatTerbaru);
+  renderStatistikDashboard(riwayatTerbaru, ambilStreak());
 }

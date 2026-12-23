@@ -1,4 +1,4 @@
-import { STORAGE_KEY, CONFIG_KEY, THEME_KEY, STREAK_KEY } from './state.js';
+import { STORAGE_KEY, LAST_RESULT_KEY, CONFIG_KEY, STREAK_KEY } from './state.js';
 
 function tanggalHariIni(geserHari = 0) {
   const d = new Date();
@@ -9,7 +9,6 @@ function tanggalHariIni(geserHari = 0) {
   return `${tahun}-${bulan}-${hari}`;
 }
 
-// 1. RIWAYAT SKOR
 export function ambilRiwayat() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -21,15 +20,27 @@ export function ambilRiwayat() {
 export function simpanRiwayat(dataBaru) {
   const dataLama = ambilRiwayat();
   dataLama.unshift(dataBaru);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(dataLama.slice(0, 10)));
-  perbaruiStreak(); // Otomatis tambah streak harian saat tes selesai
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dataLama.slice(0, 15)));
+  perbaruiStreak();
 }
 
 export function hapusSemuaRiwayat() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(LAST_RESULT_KEY);
 }
 
-// 2. STREAK HARIAN & REKOR PANKER
+export function simpanHasilTerakhir(hasil) {
+  localStorage.setItem(LAST_RESULT_KEY, JSON.stringify(hasil));
+}
+
+export function ambilHasilTerakhir() {
+  try {
+    return JSON.parse(localStorage.getItem(LAST_RESULT_KEY) || 'null');
+  } catch {
+    return null;
+  }
+}
+
 export function ambilStreak() {
   try {
     const data = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null');
@@ -53,7 +64,7 @@ function perbaruiStreak() {
   try {
     data = JSON.parse(localStorage.getItem(STREAK_KEY) || 'null') || data;
   } catch {
-    // Gunakan nilai awal
+    // pakai default
   }
 
   if (data.lastDate === hariIni) return;
@@ -61,14 +72,6 @@ function perbaruiStreak() {
   localStorage.setItem(STREAK_KEY, JSON.stringify({ count: countBaru, lastDate: hariIni }));
 }
 
-export function ambilRekorPanker() {
-  const riwayat = ambilRiwayat();
-  if (riwayat.length === 0) return null;
-  const nilai = riwayat.map((item) => parseFloat(item.panker) || 0);
-  return Math.max(...nilai).toFixed(1);
-}
-
-// 3. AUTO-SAVE PENGATURAN
 export function ambilPengaturan() {
   try {
     return JSON.parse(localStorage.getItem(CONFIG_KEY) || 'null');
@@ -79,13 +82,4 @@ export function ambilPengaturan() {
 
 export function simpanPengaturan(config) {
   localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
-}
-
-// 4. TEMA (LIGHT / DARK)
-export function ambilTema() {
-  return localStorage.getItem(THEME_KEY) || 'light';
-}
-
-export function simpanTema(tema) {
-  localStorage.setItem(THEME_KEY, tema);
 }

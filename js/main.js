@@ -10,12 +10,10 @@ import {
 import {
   ambilRiwayat,
   hapusSemuaRiwayat,
+  ambilHasilTerakhir,
   ambilStreak,
-  ambilRekorPanker,
   ambilPengaturan,
   simpanPengaturan,
-  ambilTema,
-  simpanTema,
 } from './storage.js';
 import {
   renderSemuaKolom,
@@ -24,37 +22,45 @@ import {
   tampilkanBadgeJawaban,
   efekSalahFocusBox,
   resetEfekFocusBox,
-  renderStatistikUtama,
-  perbaruiRingkasanMode,
+  perbaruiTampilanKonfigurasi,
+  renderStatistikDashboard,
   renderRiwayat,
+  renderHasilAnalisis,
 } from './ui.js';
 import { hitungDanTampilkanAnalisis } from './analysis.js';
 
-// Layar utama
-const setupScreen = document.getElementById('setup-screen');
+// Shell & Panel Utama
+const dashboardShell = document.getElementById('dashboard-shell');
 const testScreen = document.getElementById('test-screen');
-const resultScreen = document.getElementById('result-screen');
+const panelHome = document.getElementById('panel-home');
+const panelSim = document.getElementById('panel-sim');
+const panelResult = document.getElementById('panel-result');
+const allNavButtons = document.querySelectorAll('.nav-pill-btn');
 
-// Top bar & Bottom Sheets
-const btnTheme = document.getElementById('btn-theme');
-const iconMoon = document.getElementById('icon-moon');
-const iconSun = document.getElementById('icon-sun');
-const btnOpenHistory = document.getElementById('btn-open-history');
-const btnOpenSettings = document.getElementById('btn-open-settings');
-const modeSummaryBtn = document.getElementById('mode-summary-btn');
+// Overlay / Bottom Sheets
 const settingsOverlay = document.getElementById('settings-overlay');
 const historyOverlay = document.getElementById('history-overlay');
-const btnCloseSettings = document.getElementById('btn-close-settings');
-const btnCloseHistory = document.getElementById('btn-close-history');
+const guideOverlay = document.getElementById('guide-overlay');
 
 // Form Pengaturan
+const inputNama = document.getElementById('input-nama');
 const inputKolom = document.getElementById('input-kolom');
 const inputBaris = document.getElementById('input-baris');
 const inputWaktu = document.getElementById('input-waktu');
 const selectKesalahan = document.getElementById('select-kesalahan');
 const selectPindah = document.getElementById('select-pindah');
 const toggleHaptic = document.getElementById('toggle-haptic');
+
+// Tombol Panel Kiri & Tengah
 const presetButtons = document.querySelectorAll('.preset-btn');
+const durationChips = document.querySelectorAll('.duration-chip');
+const quickErrorModeBtn = document.getElementById('quick-error-mode');
+const quickSwitchModeBtn = document.getElementById('quick-switch-mode');
+const btnMulai = document.getElementById('btn-mulai');
+const btnQuickStartHero = document.getElementById('btn-quick-start-hero');
+const btnUlangiTes = document.getElementById('btn-ulangi-tes');
+const btnKembaliDashboard = document.getElementById('btn-kembali-dashboard');
+const btnCopyResult = document.getElementById('btn-copy-result');
 
 // Widget Pemanasan
 const warmupBox = document.getElementById('warmup-box');
@@ -64,18 +70,14 @@ const warmupAnswer = document.getElementById('warmup-answer');
 const warmupStatus = document.getElementById('warmup-status');
 const warmupKeys = document.querySelectorAll('.warmup-key');
 
-// Kontrol Tes & Hasil
-const btnMulai = document.getElementById('btn-mulai');
-const btnUlang = document.getElementById('btn-ulang');
+// Kontrol Area Tes
 const btnKeluar = document.getElementById('btn-keluar');
 const btnMute = document.getElementById('btn-mute');
-const btnHapusRiwayat = document.getElementById('btn-hapus-riwayat');
 const displayWaktu = document.getElementById('display-waktu');
 const timerPill = document.getElementById('timer-pill');
 const statusBadge = document.getElementById('status-badge');
 const numpadButtons = document.querySelectorAll('.numpad-btn');
 
-// Data sementara untuk widget pemanasan
 const warmup = {
   atas: 7,
   bawah: 8,
@@ -83,34 +85,55 @@ const warmup = {
 };
 
 // ==========================================
-// 1. TEMA (DARK MODE) & BOTTOM SHEETS
+// 1. NAVIGASI PANEL & BOTTOM SHEETS
 // ==========================================
-function terapkanTema(tema) {
-  document.documentElement.setAttribute('data-theme', tema);
-  const isDark = tema === 'dark';
-  iconMoon.classList.toggle('hidden', isDark);
-  iconSun.classList.toggle('hidden', !isDark);
-  simpanTema(tema);
+function aktifkanPanel(namaPanel) {
+  const petaPanel = {
+    home: panelHome,
+    sim: panelSim,
+    result: panelResult,
+  };
+
+  Object.entries(petaPanel).forEach(([key, el]) => {
+    el.classList.toggle('is-active-mobile', key === namaPanel);
+    el.classList.remove('panel-highlight');
+  });
+
+  allNavButtons.forEach((btn) => {
+    if (btn.dataset.nav) {
+      btn.classList.toggle('is-active', btn.dataset.nav === namaPanel);
+    }
+  });
+
+  const targetEl = petaPanel[namaPanel];
+  if (targetEl && window.innerWidth >= 768) {
+    targetEl.classList.add('panel-highlight');
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    setTimeout(() => targetEl.classList.remove('panel-highlight'), 900);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function bukaSheet(overlay) {
+  tutupSemuaSheet();
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
 }
 
 function tutupSemuaSheet() {
-  [settingsOverlay, historyOverlay].forEach((overlay) => {
+  [settingsOverlay, historyOverlay, guideOverlay].forEach((overlay) => {
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
   });
 }
 
 function adaSheetTerbuka() {
-  return settingsOverlay.classList.contains('open') || historyOverlay.classList.contains('open');
+  return [settingsOverlay, historyOverlay, guideOverlay].some((o) => o.classList.contains('open'));
 }
 
 // ==========================================
-// 2. AUTO-SAVE PENGATURAN & PRESET
+// 2. PENGATURAN, PRESET & SINKRONISASI UI
 // ==========================================
 function muatPengaturanTersimpan() {
   const tersimpan = ambilPengaturan();
@@ -118,6 +141,7 @@ function muatPengaturanTersimpan() {
     Object.assign(state.config, tersimpan);
   }
 
+  inputNama.value = state.config.namaPengguna || 'Peserta Latihan';
   inputKolom.value = state.config.jumlahKolom;
   inputBaris.value = state.config.jumlahAngka;
   inputWaktu.value = state.config.durasiDetik;
@@ -125,11 +149,12 @@ function muatPengaturanTersimpan() {
   selectPindah.value = state.config.pindahOtomatis;
   toggleHaptic.checked = state.config.haptic !== false;
 
-  sinkronHighlightPreset();
-  perbaruiRingkasanMode(state.config);
+  sinkronKontrolCepat();
+  perbaruiTampilanKonfigurasi(state.config);
 }
 
 function bacaDanSimpanPengaturan() {
+  state.config.namaPengguna = (inputNama.value || '').trim() || 'Peserta Latihan';
   state.config.jumlahKolom = Math.min(50, Math.max(2, parseInt(inputKolom.value, 10) || 5));
   state.config.jumlahAngka = Math.min(60, Math.max(2, parseInt(inputBaris.value, 10) || 15));
   state.config.durasiDetik = Math.min(120, Math.max(3, parseInt(inputWaktu.value, 10) || 15));
@@ -138,17 +163,20 @@ function bacaDanSimpanPengaturan() {
   state.config.haptic = toggleHaptic.checked;
 
   simpanPengaturan(state.config);
-  sinkronHighlightPreset();
-  perbaruiRingkasanMode(state.config);
+  sinkronKontrolCepat();
+  perbaruiTampilanKonfigurasi(state.config);
 }
 
-function sinkronHighlightPreset() {
+function sinkronKontrolCepat() {
   presetButtons.forEach((btn) => {
     const cocok =
       parseInt(btn.dataset.kolom, 10) === state.config.jumlahKolom &&
-      parseInt(btn.dataset.baris, 10) === state.config.jumlahAngka &&
-      parseInt(btn.dataset.waktu, 10) === state.config.durasiDetik;
+      parseInt(btn.dataset.baris, 10) === state.config.jumlahAngka;
     btn.classList.toggle('active', cocok);
+  });
+
+  durationChips.forEach((chip) => {
+    chip.classList.toggle('active', parseInt(chip.dataset.waktu, 10) === state.config.durasiDetik);
   });
 }
 
@@ -160,11 +188,11 @@ function acakSoalWarmup() {
   warmup.bawah = Math.floor(Math.random() * 10);
   warmup.terkunci = false;
 
-  warmupTop.textContent = warmup.atas;
-  warmupBottom.textContent = warmup.bawah;
+  warmupTop.textContent = String(warmup.atas);
+  warmupBottom.textContent = String(warmup.bawah);
   warmupAnswer.textContent = '?';
   warmupBox.classList.remove('correct', 'wrong');
-  warmupStatus.textContent = 'Jumlahkan lalu ambil digit satuan';
+  warmupStatus.textContent = 'Ambil digit satuan';
   warmupStatus.className = 'warmup-hint';
 }
 
@@ -173,13 +201,13 @@ function prosesWarmup(angka) {
   siapkanAudio();
 
   const kunci = (warmup.atas + warmup.bawah) % 10;
-  warmupAnswer.textContent = angka;
+  warmupAnswer.textContent = String(angka);
 
   if (angka === kunci) {
     warmup.terkunci = true;
     warmupBox.classList.remove('wrong');
     warmupBox.classList.add('correct');
-    warmupStatus.textContent = `Benar! (${warmup.bawah} + ${warmup.atas} = ${warmup.bawah + warmup.atas})`;
+    warmupStatus.textContent = `Tepat! (${warmup.bawah}+${warmup.atas}=${warmup.bawah + warmup.atas})`;
     warmupStatus.className = 'warmup-hint ok';
     setTimeout(acakSoalWarmup, 420);
   } else {
@@ -193,7 +221,7 @@ function prosesWarmup(angka) {
 }
 
 // ==========================================
-// 4. LOGIKA INTI TES KRAEPELIN
+// 4. LOGIKA INTI SIMULASI KRAEPELIN
 // ==========================================
 function bersihkanSemuaTimer() {
   clearInterval(state.timerId);
@@ -235,6 +263,7 @@ function mulaiHitungMundurPersiapan() {
       statusBadge.textContent = 'Mulai!';
       bunyiPindahKolom();
 
+      state.waktuMulaiMs = Date.now();
       state.status = 'running';
       mulaiTimer();
 
@@ -375,8 +404,7 @@ function mulaiTes() {
   displayWaktu.textContent = `${state.config.durasiDetik}s`;
   timerPill.classList.remove('warning');
 
-  setupScreen.classList.add('hidden');
-  resultScreen.classList.add('hidden');
+  dashboardShell.classList.add('hidden');
   testScreen.classList.remove('hidden');
 
   mulaiHitungMundurPersiapan();
@@ -393,7 +421,8 @@ function keluarDariTes() {
   resetEfekFocusBox();
 
   testScreen.classList.add('hidden');
-  setupScreen.classList.remove('hidden');
+  dashboardShell.classList.remove('hidden');
+  aktifkanPanel('home');
 }
 
 function selesaikanTes() {
@@ -405,58 +434,128 @@ function selesaikanTes() {
   resetEfekFocusBox();
 
   hitungDanTampilkanAnalisis();
-  renderStatistikUtama(ambilStreak(), ambilRekorPanker());
 
   testScreen.classList.add('hidden');
-  resultScreen.classList.remove('hidden');
+  dashboardShell.classList.remove('hidden');
+  aktifkanPanel('result');
 }
 
 // ==========================================
-// 6. EVENT LISTENER
+// 6. EVENT LISTENER (SEMUA KONTROL AKTIF)
 // ==========================================
-btnTheme.addEventListener('click', () => {
-  const temaSekarang = document.documentElement.getAttribute('data-theme');
-  terapkanTema(temaSekarang === 'dark' ? 'light' : 'dark');
+// Navigasi Bawah (Desktop & Mobile)
+allNavButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.nav) {
+      aktifkanPanel(btn.dataset.nav);
+    } else if (btn.dataset.action === 'history') {
+      renderRiwayat(ambilRiwayat());
+      bukaSheet(historyOverlay);
+    } else if (btn.dataset.action === 'settings') {
+      bukaSheet(settingsOverlay);
+    }
+  });
 });
 
-btnOpenSettings.addEventListener('click', () => bukaSheet(settingsOverlay));
-modeSummaryBtn.addEventListener('click', () => bukaSheet(settingsOverlay));
-btnOpenHistory.addEventListener('click', () => {
+// Quick Access Panel Kiri
+document.getElementById('qa-start').addEventListener('click', () => aktifkanPanel('sim'));
+document.getElementById('qa-guide').addEventListener('click', () => bukaSheet(guideOverlay));
+document.getElementById('qa-history').addEventListener('click', () => {
+  renderRiwayat(ambilRiwayat());
+  bukaSheet(historyOverlay);
+});
+document.getElementById('qa-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
+
+// Tombol Ikon & Pengaturan di Ketiga Panel
+document.getElementById('btn-home-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
+document.getElementById('btn-sim-back').addEventListener('click', () => aktifkanPanel('home'));
+document.getElementById('btn-sim-settings').addEventListener('click', () => bukaSheet(settingsOverlay));
+document.getElementById('mode-summary-btn').addEventListener('click', () => bukaSheet(settingsOverlay));
+document.getElementById('btn-sim-filter').addEventListener('click', () => bukaSheet(settingsOverlay));
+document.getElementById('btn-open-guide-inline').addEventListener('click', () => bukaSheet(guideOverlay));
+document.getElementById('btn-result-history').addEventListener('click', () => {
   renderRiwayat(ambilRiwayat());
   bukaSheet(historyOverlay);
 });
 
-btnCloseSettings.addEventListener('click', tutupSemuaSheet);
-btnCloseHistory.addEventListener('click', tutupSemuaSheet);
+// Tutup Bottom Sheets
+document.getElementById('btn-close-settings').addEventListener('click', tutupSemuaSheet);
+document.getElementById('btn-close-history').addEventListener('click', tutupSemuaSheet);
+document.getElementById('btn-close-guide').addEventListener('click', tutupSemuaSheet);
 
-// Tutup Bottom Sheet saat area gelap di luar panel diklik
-[settingsOverlay, historyOverlay].forEach((overlay) => {
+[settingsOverlay, historyOverlay, guideOverlay].forEach((overlay) => {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) tutupSemuaSheet();
   });
 });
 
-// Preset & Auto-save pengaturan
+// Preset, Durasi & Toggle Cepat di Panel Tengah
 presetButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
     inputKolom.value = btn.dataset.kolom;
     inputBaris.value = btn.dataset.baris;
-    inputWaktu.value = btn.dataset.waktu;
     bacaDanSimpanPengaturan();
   });
 });
 
-[inputKolom, inputBaris, inputWaktu, selectKesalahan, selectPindah, toggleHaptic].forEach((el) => {
-  el.addEventListener('change', bacaDanSimpanPengaturan);
-});
-
-// Tombol angka di Widget Pemanasan
-warmupKeys.forEach((btn) => {
-  btn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    prosesWarmup(parseInt(btn.dataset.value, 10));
+durationChips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    inputWaktu.value = chip.dataset.waktu;
+    bacaDanSimpanPengaturan();
   });
 });
+
+quickErrorModeBtn.addEventListener('click', () => {
+  selectKesalahan.value = selectKesalahan.value === 'langsung' ? 'akhir' : 'langsung';
+  bacaDanSimpanPengaturan();
+});
+
+quickSwitchModeBtn.addEventListener('click', () => {
+  selectPindah.value = selectPindah.value === 'langsung' ? 'tunggu' : 'langsung';
+  bacaDanSimpanPengaturan();
+});
+
+[inputNama, inputKolom, inputBaris, inputWaktu, selectKesalahan, selectPindah, toggleHaptic].forEach((el) => {
+  el.addEventListener('change', bacaDanSimpanPengaturan);
+});
+inputNama.addEventListener('input', bacaDanSimpanPengaturan);
+
+// Aksi Mulai, Ulangi, Kembali & Salin Hasil
+btnMulai.addEventListener('click', mulaiTes);
+btnQuickStartHero.addEventListener('click', mulaiTes);
+btnUlangiTes.addEventListener('click', mulaiTes);
+btnKembaliDashboard.addEventListener('click', () => aktifkanPanel('home'));
+
+btnCopyResult.addEventListener('click', async () => {
+  const terakhir = ambilHasilTerakhir();
+  if (!terakhir) {
+    alert('Belum ada hasil simulasi untuk disalin.');
+    return;
+  }
+  const teks = `Hasil Kraepelin Test (${terakhir.mode})\nSkor: ${terakhir.skorKeseluruhan}/100 (${terakhir.predikat})\nPanker: ${terakhir.panker} | Tianker: ${terakhir.akurasi}% | Janker: ${terakhir.janker} (${terakhir.kategoriJanker}) | Hanker: ${terakhir.statusHanker}`;
+  try {
+    await navigator.clipboard.writeText(teks);
+    const badge = document.getElementById('res-grade-badge');
+    const lama = badge.textContent;
+    badge.textContent = 'Hasil Tersalin';
+    setTimeout(() => { badge.textContent = lama; }, 1400);
+  } catch {
+    alert(teks);
+  }
+});
+
+// Hapus Riwayat
+document.getElementById('btn-hapus-riwayat').addEventListener('click', () => {
+  if (confirm('Hapus semua riwayat latihan dan hasil terakhir?')) {
+    hapusSemuaRiwayat();
+    renderRiwayat([]);
+    renderStatistikDashboard([], ambilStreak());
+    renderHasilAnalisis(null);
+  }
+});
+
+// Kontrol Tes & Mute
+btnKeluar.addEventListener('click', keluarDariTes);
 
 btnMute.addEventListener('click', () => {
   state.isMuted = !state.isMuted;
@@ -464,23 +563,22 @@ btnMute.addEventListener('click', () => {
   btnMute.classList.toggle('muted', state.isMuted);
 });
 
-btnHapusRiwayat.addEventListener('click', () => {
-  if (confirm('Hapus semua riwayat latihan?')) {
-    hapusSemuaRiwayat();
-    renderRiwayat([]);
-    renderStatistikUtama(ambilStreak(), ambilRekorPanker());
-  }
+// Input Pemanasan & Numpad Tes
+warmupKeys.forEach((btn) => {
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    prosesWarmup(parseInt(btn.dataset.value, 10));
+  });
 });
 
-btnMulai.addEventListener('click', mulaiTes);
-btnKeluar.addEventListener('click', keluarDariTes);
-
-btnUlang.addEventListener('click', () => {
-  resultScreen.classList.add('hidden');
-  setupScreen.classList.remove('hidden');
+numpadButtons.forEach((btn) => {
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    prosesInput(parseInt(btn.dataset.value, 10));
+  });
 });
 
-// Keyboard fisik: jalan untuk Tes maupun Widget Pemanasan di layar awal
+// Keyboard Fisik (PC/Laptop)
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && adaSheetTerbuka()) {
     tutupSemuaSheet();
@@ -498,21 +596,17 @@ window.addEventListener('keydown', (e) => {
   }
 
   const tagAktif = document.activeElement?.tagName;
-  if (!setupScreen.classList.contains('hidden') && !adaSheetTerbuka() && tagAktif !== 'INPUT' && tagAktif !== 'SELECT') {
+  if (!adaSheetTerbuka() && tagAktif !== 'INPUT' && tagAktif !== 'SELECT') {
     prosesWarmup(angka);
   }
 });
 
-numpadButtons.forEach((btn) => {
-  btn.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    prosesInput(parseInt(btn.dataset.value, 10));
-  });
-});
-
-// Inisialisasi saat halaman pertama dibuka
-terapkanTema(ambilTema());
+// ==========================================
+// 7. INISIALISASI SAAT HALAMAN DIBUKA
+// ==========================================
 muatPengaturanTersimpan();
-renderRiwayat(ambilRiwayat());
-renderStatistikUtama(ambilStreak(), ambilRekorPanker());
+const riwayatAwal = ambilRiwayat();
+renderRiwayat(riwayatAwal);
+renderStatistikDashboard(riwayatAwal, ambilStreak());
+renderHasilAnalisis(ambilHasilTerakhir());
 acakSoalWarmup();
